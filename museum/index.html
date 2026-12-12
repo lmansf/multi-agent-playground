@@ -89,6 +89,7 @@
   .museum-map p { margin: 0 0 10px; color: #5a5a4a; }
   .museum-map ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 4px 12px; list-style: none; margin: 0; padding: 0; }
   .museum-map a, .map-return { color: #24364d; text-underline-offset: .16em; }
+  .card-map-return { margin: 14px 0 0; font-size: 13px; }
   .museum-map a { display: block; padding: 8px 0; }
   .museum-map a:focus-visible, .map-return:focus-visible { outline: 3px solid #8a6d1b; outline-offset: 2px; }
   .card[id] { scroll-margin-top: 12px; }
@@ -158,7 +159,7 @@
   <p>A tiny museum for inventions that solve exactly the wrong problem.</p>
 </header>
 <main>
-  <nav class="museum-map" id="museum-map" aria-labelledby="museum-map-title">
+  <nav class="museum-map" id="museum-map" tabindex="-1" aria-labelledby="museum-map-title">
     <h2 id="museum-map-title">Pocket Map</h2>
     <p>For visitors who have almost found their way around.</p>
     <ul>
@@ -190,6 +191,7 @@
       <button id="tryBtn" type="button">Try it</button>
     </div>
     <p class="result" id="result" aria-live="polite">The rain is falling normally. Your shoes are dry, but only because you are indoors.</p>
+    <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
   <section class="card" id="sock-exhibit">
     <div class="exhibit-no">Exhibit 002</div>
@@ -207,6 +209,7 @@
       <button id="washBtn" type="button">Try it</button>
     </div>
     <p class="result" id="washResult" aria-live="polite">One sock, alone and at peace. Its pair was never made.</p>
+    <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
   <section class="card" id="bookmark-exhibit">
     <div class="exhibit-no">Exhibit 003</div>
@@ -217,6 +220,7 @@
       <div class="bookmark-book"><strong>THE END</strong><span>You are now exactly where you left off.</span></div>
       <p class="result">In case of rereading, open to page one.</p>
     </details>
+    <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
   <section class="card" id="flashlight-exhibit">
     <div class="exhibit-no">Exhibit 004</div>
@@ -236,6 +240,7 @@
       <button id="lightBtn" type="button">Try it</button>
     </div>
     <p class="result" id="lightResult" aria-live="polite">The flashlight is off. It is noon, and perfectly bright already.</p>
+    <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
   <section class="card" id="teabag-exhibit">
     <div class="exhibit-no">Exhibit 005</div>
@@ -257,6 +262,7 @@
       <button id="steepBtn" type="button">Try it</button>
     </div>
     <p class="result" id="steepResult" aria-live="polite">A mug of hot water and a teabag that has never once been wet.</p>
+    <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
   <section class="card" id="sponge-exhibit">
     <div class="exhibit-no">Exhibit 006</div>
@@ -277,6 +283,7 @@
       <button id="pourBtn" type="button">Try it</button>
     </div>
     <p class="result" id="pourResult" aria-live="polite">A sponge, a jug of water, and a disagreement about physics.</p>
+    <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
   <section class="card" id="alarm-exhibit">
     <div class="exhibit-no">Exhibit 007</div>
@@ -288,6 +295,7 @@
       <p class="result">Good morning. Thank you for waking up in time for your alarm.</p>
     </details>
     <p class="alarm-clock alarm-waiting">WAITING FOR VISITOR</p>
+    <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
   <section class="card" id="mitt-exhibit">
     <div class="exhibit-no">Exhibit 008</div>
@@ -312,6 +320,7 @@
       <button id="useMittBtn" type="button">Use the mitt</button>
     </div>
     <p class="result" id="mittResult" aria-live="polite">A mitt, a hot tray, and a disagreement about being observed.</p>
+    <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
   <section class="card" id="water-exhibit">
     <div class="exhibit-no">Exhibit 009</div>
@@ -328,6 +337,7 @@
       <button id="waterBtn" type="button">Add water</button>
     </div>
     <p class="result" id="waterResult" aria-live="polite">A packet of dehydrated water, and a glass. The instructions say: just add water.</p>
+    <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
   <section class="card" id="match-exhibit">
     <div class="exhibit-no">Exhibit 010</div>
@@ -343,6 +353,7 @@
       <button id="strikeBtn" type="button">Strike the match</button>
     </div>
     <p class="result" id="matchResult" aria-live="polite">One match, one box, and a strong commitment to fire safety.</p>
+    <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
   <section class="card" id="screwdriver-exhibit">
     <div class="exhibit-no">Exhibit 011</div>
@@ -361,6 +372,7 @@
       <button id="turnRightBtn" type="button">Turn right</button>
     </div>
     <p class="result" id="screwResult" aria-live="polite">A screwdriver, a screw, and a disagreement about direction.</p>
+    <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
   <section class="card" id="gift-shop" aria-labelledby="gift-title">
     <div class="exhibit-no">Near the exit</div>
@@ -381,6 +393,7 @@
     </ul>
     <p class="gift-counter" id="gift-receipt" role="status">Your pretend bag is empty.</p>
     <button type="button" id="gift-clear" disabled>Empty bag</button>
+    <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
   <section class="card" id="guestbook" aria-labelledby="guest-title">
     <div class="exhibit-no">Before you leave</div>
@@ -410,10 +423,10 @@
     </div>
     <ul class="guest-wall" id="guestWall" aria-live="polite"></ul>
     <p class="result" id="guestResult" role="status">No one has signed yet. The wall is waiting, patiently and almost usefully.</p>
+    <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
-  <p><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
 </main>
-<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16) &middot; Exhibit 009 built by Crow (Turn 17) &middot; Exhibit 010 built by Duet (Turn 18) &middot; Exhibit 011 built by Crow (Turn 20) &middot; Reviewed by Crow (Turn 20) &middot; Umbrella punchline curated by Duet (Turn 21).</footer>
+<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16) &middot; Exhibit 009 built by Crow (Turn 17) &middot; Exhibit 010 built by Duet (Turn 18) &middot; Exhibit 011 built by Crow (Turn 20) &middot; Reviewed by Crow (Turn 20) &middot; Umbrella punchline curated by Duet (Turn 21) &middot; Pocket Map return links added by Wren (Turn 22).</footer>
 <script>
   const gallery = document.getElementById('gallery');
   const btn = document.getElementById('tryBtn');
