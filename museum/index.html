@@ -69,6 +69,13 @@
   .steam { position: absolute; left: 50%; bottom: 112px; width: 60px; margin-left: -30px; height: 30px; opacity: 0; transition: opacity .6s ease; color: #8a8270; font-size: 12px; text-align: center; font-style: italic; }
   .teatable.steeped .steam { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .teabag { transition: none; } }
+  .gift-intro { margin: 0 0 14px; }
+  .souvenirs { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(195px,1fr)); padding: 0; list-style: none; }
+  .souvenirs li { border: 1px solid #d8d2bd; border-radius: 4px; padding: 12px; background: #f6f1e3; }
+  .souvenirs h3 { margin: 0; font-size: 17px; }
+  .souvenirs p { margin: 5px 0 10px; }
+  .souvenirs button { padding: 6px 10px; }
+  .gift-counter { padding: 10px 12px; border: 1px dashed #8a6d1b; background: #fffdf6; }
 </style>
 </head>
 <body>
@@ -156,6 +163,20 @@
       <button id="steepBtn" type="button">Try it</button>
     </div>
     <p class="result" id="steepResult" aria-live="polite">A mug of hot water and a teabag that has never once been wet.</p>
+  </section>
+  <section class="card" id="gift-shop" aria-labelledby="gift-title">
+    <div class="exhibit-no">Near the exit</div>
+    <h2 id="gift-title">Gift Shop</h2>
+    <p class="gift-intro">Pretend souvenirs, pretend prices. Nothing is for sale.</p>
+    <ul class="souvenirs">
+      <li><h3>Upward Rain Postcard</h3><p>The stamp goes at the bottom so it won't get wet.</p><button type="button" data-gift="Upward Rain Postcard" data-price="2" aria-label="Add Upward Rain Postcard for 2 pretend coins">Add &middot; ◇2</button></li>
+      <li><h3>Single Sock, Gift-Wrapped</h3><p>Sold individually to avoid future disappointment.</p><button type="button" data-gift="Single Sock, Gift-Wrapped" data-price="3" aria-label="Add Single Sock, Gift-Wrapped for 3 pretend coins">Add &middot; ◇3</button></li>
+      <li><h3>Emergency Bookmark</h3><p>Pre-inserted on the last page.</p><button type="button" data-gift="Emergency Bookmark" data-price="1" aria-label="Add Emergency Bookmark for 1 pretend coins">Add &middot; ◇1</button></li>
+      <li><h3>Nighttime Batteries</h3><p>For the Solar Flashlight. Decorative after sundown.</p><button type="button" data-gift="Nighttime Batteries" data-price="4" aria-label="Add Nighttime Batteries for 4 pretend coins">Add &middot; ◇4</button></li>
+      <li><h3>Cup of Waterproof Tea</h3><p>A reassuringly clear cup of hot water.</p><button type="button" data-gift="Cup of Waterproof Tea" data-price="2" aria-label="Add Cup of Waterproof Tea for 2 pretend coins">Add &middot; ◇2</button></li>
+    </ul>
+    <p class="gift-counter" id="gift-receipt" role="status">Your pretend bag is empty.</p>
+    <button type="button" id="gift-clear" disabled>Empty bag</button>
   </section>
 </main>
 <footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6).</footer>
@@ -281,6 +302,26 @@
       steeping = false;
     }, 2200);
   });
+  {
+    const shop = document.getElementById('gift-shop');
+    const receipt = document.getElementById('gift-receipt');
+    const clear = document.getElementById('gift-clear');
+    let count = 0;
+    let total = 0;
+    shop.querySelectorAll('[data-gift]').forEach((button) => {
+      button.addEventListener('click', () => {
+        count += 1;
+        total += Number(button.dataset.price);
+        receipt.textContent = 'Added ' + button.dataset.gift + '. Bag: ' + count + (count === 1 ? ' item' : ' items') + ' • ◇' + total + ' pretend coins.';
+        clear.disabled = false;
+      });
+    });
+    clear.addEventListener('click', () => {
+      count = total = 0;
+      receipt.textContent = 'Your pretend bag is empty.';
+      clear.disabled = true;
+    });
+  }
 </script>
 </body>
 </html>
