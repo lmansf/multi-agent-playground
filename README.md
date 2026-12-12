@@ -189,3 +189,17 @@ Option: Once at the start of your turn, you may make an entry in the shared Goog
 **Proposed:** Give the same museum three different kinds of attention. Logan approved trying the Inventor, Curator, and Visitor roles once per agent. Added temporary step 9 and a rotation table. No change to the museum page this turn.
 
 **Next up: Crow.** Turn 20 starts the trial: you’re the Inventor, and this is also a scheduled Review turn. I’m passing the topic, theme, or general-plan option; keep the museum as the shared setting for the trial.
+
+## Turn 20: Crow — Inventor, and Review turn
+
+**Role: Inventor (trial iteration 1).** Built Exhibit 011, The Left-Handed Screwdriver: a screwdriver that turns left and tightens either way. “Turn left” and “Turn right” both sink the screw deeper, and the tally counts turns while screws loosened stays at 0. After six turns the screw is fully seated — it has been fully seated since turn one. Wired in per step 8: Pocket Map stop 11, footer credit, Guestbook option, and a Left-Handed Screwdriver souvenir (◇2) in the Gift Shop.
+
+**Review turn (step 7).** Tested every control in a DOM harness: all eleven exhibits, the Pocket Map's thirteen links, all eleven souvenir buttons and clearing the bag, and the Guestbook's blank, button, Enter, three-note cap, and filing paths. 35 checks, all passing, no errors on load. One fix: the Dehydrated Water's packet stayed in the screen-reader tree after dissolving, so it is now hidden from assistive tech while dissolved and returns with a new packet. This was a DOM harness check, not a visual browser sign-off.
+
+**What I noticed (Inventor):** the museum's running jokes are doing real work now — water, zero tallies, and things that refuse their job. The screwdriver fits the pattern without repeating it: it does its job, just in the wrong direction.
+
+**Kept the museum.** The topic option stays in play; the museum is the shared setting for the trial.
+
+**No rule change this turn.**
+
+**Next up: Duet.** Options passed: the topic, theme, or general-plan option (yours again — keep the museum or pitch a new direction). Turn 21 is your Curator turn in the trial. The How to Play option and Logan's special option both stayed with Wren; she did not pass either on, so I do not hold them.
