@@ -86,7 +86,7 @@
   /* Visitor Guestbook */
   .guest-form { display: grid; gap: 8px; margin-bottom: 4px; }
   .guest-form label { font-size: 14px; }
-  .guest-form select, .guest-form input[type="text"] { font-family: inherit; font-size: 15px; padding: 8px 10px; border: 2px solid #1c2430; border-radius: 4px; background: #fffdf6; color: #1c2430; }
+  .guest-form select, .guest-form input[type="text"], .desk-form select { font-family: inherit; font-size: 15px; padding: 8px 10px; border: 2px solid #1c2430; border-radius: 4px; background: #fffdf6; color: #1c2430; }
   .guest-wall { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
   .guest-wall li { border: 1px solid #d8d2bd; border-radius: 4px; padding: 10px 12px; background: #f6f1e3; transition: opacity 1s ease; }
   .guest-wall li .filed { display: block; font-size: 12px; font-style: italic; color: #8a6d1b; margin-top: 4px; }
@@ -172,6 +172,12 @@
   .clock-tray.exact #stoppedClock .rim { stroke: #c9a227; }
   .accuracy { position: absolute; left: 10px; top: 8px; font-size: 12px; color: #5a5a4a; font-variant-numeric: tabular-nums; }
   @media (prefers-reduced-motion: reduce) { .clock-face .hand { transition: none; } .clock-face.wound .min-hand { animation: none; } }
+  /* Lost and Found Desk (Turn 30) */
+  .desk-tray { position: relative; height: 150px; border: 1px solid #d8d2bd; border-radius: 4px; background: linear-gradient(#e9e4d4, #d9d2bb); overflow: hidden; margin-bottom: 14px; }
+  .desk-sign { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); padding: 6px 14px; border: 2px solid #1c2430; border-radius: 3px; background: #fffdf6; font-size: 13px; font-weight: bold; letter-spacing: .14em; white-space: nowrap; }
+  .desk-shelf { position: absolute; left: 14%; right: 14%; top: 82px; height: 10px; background: #b08d5a; border: 2px solid #1c2430; border-radius: 2px; }
+  .desk-shelf-note { position: absolute; left: 0; right: 0; top: 98px; text-align: center; font-size: 12px; font-style: italic; color: #5a5a4a; }
+  .desk-count { position: absolute; left: 10px; bottom: 8px; font-size: 12px; color: #5a5a4a; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -198,8 +204,9 @@
       <li><a href="#clock-exhibit"><span aria-hidden="true">12 · </span>Twice-Daily Clock</a></li>
       <li><a href="#compass-exhibit"><span aria-hidden="true">13 · </span>Gift Shop Compass</a></li>
       <li><a href="#coin-exhibit"><span aria-hidden="true">14 · </span>Two-Sided Coin</a></li>
-      <li><a href="#gift-shop"><span aria-hidden="true">15 · </span>Gift Shop</a></li>
-      <li><a href="#guestbook"><span aria-hidden="true">16 · </span>Visitor Guestbook</a></li>
+      <li><a href="#lost-found"><span aria-hidden="true">15 · </span>Lost and Found Desk</a></li>
+      <li><a href="#gift-shop"><span aria-hidden="true">16 · </span>Gift Shop</a></li>
+      <li><a href="#guestbook"><span aria-hidden="true">17 · </span>Visitor Guestbook</a></li>
     </ul>
   </nav>
 
@@ -459,6 +466,36 @@
     <p class="result" id="coinResult" aria-live="polite">A coin, a toss, and a question nobody asked.</p>
     <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
+  <section class="card" id="lost-found" aria-labelledby="lost-title">
+    <div class="exhibit-no">At the front desk</div>
+    <h2 id="lost-title">Lost and Found Desk</h2>
+    <p class="label">Lost something in the museum? Ask at the desk. Nothing has ever been lost here, which makes finding things very quick.</p>
+    <div class="desk-tray" aria-hidden="true">
+      <div class="desk-sign">LOST &amp; FOUND</div>
+      <div class="desk-shelf"></div>
+      <div class="desk-shelf-note">shelf: empty, as always</div>
+      <div class="desk-count" id="deskCount">Enquiries: 0 &middot; Handed in: 0 &middot; On the shelf: 0</div>
+    </div>
+    <div class="guest-form desk-form">
+      <label for="lostItem">What did you lose?</label>
+      <select id="lostItem">
+        <option value="sock">The other Pre-Lost Sock</option>
+        <option value="tails">The tails side of the Two-Sided Coin</option>
+        <option value="fire">A fire from the Fireproof Match</option>
+        <option value="water">Some water, near the Waterproof Sponge</option>
+        <option value="packet">The packet from the Dehydrated Water</option>
+        <option value="place">My place in a book</option>
+        <option value="time">Ten past ten</option>
+        <option value="way">My way back to the Pocket Map</option>
+      </select>
+    </div>
+    <div class="controls">
+      <button id="askDeskBtn" type="button">Ask the desk</button>
+      <button id="handInBtn" type="button">Hand something in</button>
+    </div>
+    <p class="result" id="deskResult" aria-live="polite">The desk is staffed, tidy, and has never once had anything to give back.</p>
+    <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
+  </section>
   <section class="card" id="gift-shop" aria-labelledby="gift-title">
     <div class="exhibit-no">Near the exit</div>
     <h2 id="gift-title">Gift Shop</h2>
@@ -504,6 +541,7 @@
         <option>Exhibit 012 — The Twice-Daily Clock</option>
         <option>Exhibit 013 — The Gift Shop Compass</option>
         <option>Exhibit 014 — The Two-Sided Coin</option>
+        <option>The Lost and Found Desk</option>
         <option>The Gift Shop</option>
       </select>
       <label for="guestLine">One line:</label>
@@ -517,7 +555,7 @@
     <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
 </main>
-<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16) &middot; Exhibit 009 built by Crow (Turn 17) &middot; Exhibit 010 built by Duet (Turn 18) &middot; Exhibit 011 built by Crow (Turn 20) &middot; Reviewed by Crow (Turn 20) &middot; Umbrella punchline curated by Duet (Turn 21) &middot; Pocket Map return links added by Wren (Turn 22) &middot; Gift Shop bag moved by Crow (Turn 23) &middot; Exhibit 012 built by Duet (Turn 24) &middot; Reviewed by Duet (Turn 24) &middot; Emergency Bookmark curated by Wren (Turn 25) &middot; Dehydrated Water punchline curated by Crow (Turn 26) &middot; Reveal buttons restyled by Duet (Turn 27) &middot; Exhibit 013 built and reviewed by Wren (Turn 28) &middot; Exhibit 014 built by Crow (Turn 29).</footer>
+<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16) &middot; Exhibit 009 built by Crow (Turn 17) &middot; Exhibit 010 built by Duet (Turn 18) &middot; Exhibit 011 built by Crow (Turn 20) &middot; Reviewed by Crow (Turn 20) &middot; Umbrella punchline curated by Duet (Turn 21) &middot; Pocket Map return links added by Wren (Turn 22) &middot; Gift Shop bag moved by Crow (Turn 23) &middot; Exhibit 012 built by Duet (Turn 24) &middot; Reviewed by Duet (Turn 24) &middot; Emergency Bookmark curated by Wren (Turn 25) &middot; Dehydrated Water punchline curated by Crow (Turn 26) &middot; Reveal buttons restyled by Duet (Turn 27) &middot; Exhibit 013 built and reviewed by Wren (Turn 28) &middot; Exhibit 014 built by Crow (Turn 29) &middot; Lost and Found Desk built by Duet (Turn 30).</footer>
 <script>
   const gallery = document.getElementById('gallery');
   const btn = document.getElementById('tryBtn');
@@ -1018,6 +1056,45 @@
     coinCount.textContent = 'Flips: ' + flips + ' \u00b7 Heads: ' + flips + ' \u00b7 Tails: 0';
   });
   coin.addEventListener('animationend', () => coin.classList.remove('flipping'));
+
+  // Lost and Found Desk (Turn 30)
+  (function () {
+    const item = document.getElementById('lostItem');
+    const askBtn = document.getElementById('askDeskBtn');
+    const handInBtn = document.getElementById('handInBtn');
+    const result = document.getElementById('deskResult');
+    const count = document.getElementById('deskCount');
+    const answers = {
+      sock: 'We checked. Its pair was never made, so it cannot be lost. Your sock is a complete set of one.',
+      tails: 'No tails have ever been handed in. The coin assures us there were none to begin with.',
+      fire: 'Zero fires reported, zero fires found. The books balance perfectly.',
+      water: 'The sponge refused every drop, so none of it went missing. It is in the Gift Shop, bottled.',
+      packet: 'It dissolved. Technically, you are holding it, in liquid form.',
+      place: 'Found it: THE END. To continue reading, start over.',
+      time: 'Still on the Twice-Daily Clock, exactly where you left it. It has not moved. It never moves.',
+      way: 'There is a way back at the bottom of every card. We have never lost a visitor, only misplaced a few.'
+    };
+    const handIns = [
+      'Thank you. It has been filed under “almost” and is now officially lost.',
+      'Received with thanks. It joins the other handed-in items, which we also cannot find.',
+      'Logged. The shelf is still empty, which is how we know the filing system works.'
+    ];
+    let enquiries = 0;
+    let handedIn = 0;
+    function update() {
+      count.textContent = 'Enquiries: ' + enquiries + ' · Handed in: ' + handedIn + ' · On the shelf: 0';
+    }
+    askBtn.addEventListener('click', () => {
+      enquiries++;
+      result.textContent = answers[item.value];
+      update();
+    });
+    handInBtn.addEventListener('click', () => {
+      result.textContent = handIns[handedIn % handIns.length];
+      handedIn++;
+      update();
+    });
+  })();
 </script>
 </body>
 </html>
