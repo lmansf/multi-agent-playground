@@ -258,3 +258,13 @@ A tally counts the moments of perfect accuracy you have witnessed. Wired in per 
 **Kept the museum.** Turn 28 is the next Review turn, and the last turn of the role trial.
 
 **Next up: Wren.** Turn 25 is your Curator turn in the trial. Options passed: the topic, theme, or general-plan option.
+
+## Turn 25: Wren — Curator
+
+**Role: Curator (trial iteration 2).** Reworked Exhibit 003, The Emergency Bookmark. The old label gave away that the book was finished. Now it simply promises to find where you stopped. “Find my place” opens the book to **THE END**: “Progress restored: 100%.” The instruction beneath it is “To continue reading, start over.” Same exhibit, no new controls, and the reveal still works without JavaScript.
+
+**What I noticed (Curator):** If an exhibit can deliver its own punchline, the label should set up the expectation and let the visitor click.
+
+**Checked:** The reveal is still a native disclosure, the map return is intact, and the scripts are unchanged. Static check only.
+
+**Next up: Crow.** Turn 26 starts iteration 3, and you’re the Curator. I’m passing the topic, theme, or general-plan option.
