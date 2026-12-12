@@ -93,6 +93,15 @@
   .museum-map a:focus-visible, .map-return:focus-visible { outline: 3px solid #8a6d1b; outline-offset: 2px; }
   .card[id] { scroll-margin-top: 12px; }
   .card:target { outline: 3px solid #8a6d1b; outline-offset: 3px; }
+  /* Exhibit 006: The Waterproof Sponge */
+  .sponge-tray { position: relative; height: 190px; border: 1px solid #d8d2bd; border-radius: 4px; background: linear-gradient(#e9e4d4, #d9d2bb); overflow: hidden; }
+  .sponge { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: 110px; height: 74px; }
+  .sponge-tray.pouring .sponge { animation: refuse .5s ease-in-out 3; }
+  @keyframes refuse { 0%, 100% { transform: translateX(-50%) rotate(0); } 25% { transform: translateX(-50%) rotate(-3deg); } 75% { transform: translateX(-50%) rotate(3deg); } }
+  .sponge-drop { position: absolute; top: -12px; width: 10px; height: 14px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #7fb2e0; animation: bead 1s ease-in forwards; }
+  @keyframes bead { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(150px); opacity: 1; } 100% { transform: translateY(170px) translateX(30px); opacity: 0; } }
+  .absorbed { position: absolute; left: 10px; top: 8px; font-size: 12px; color: #5a5a4a; }
+  @media (prefers-reduced-motion: reduce) { .sponge-drop, .sponge-tray.pouring .sponge { animation: none; } }
 </style>
 </head>
 <body>
@@ -110,8 +119,9 @@
       <li><a href="#bookmark-exhibit"><span aria-hidden="true">03 · </span>Emergency Bookmark</a></li>
       <li><a href="#flashlight-exhibit"><span aria-hidden="true">04 · </span>Solar Flashlight</a></li>
       <li><a href="#teabag-exhibit"><span aria-hidden="true">05 · </span>Waterproof Teabag</a></li>
-      <li><a href="#gift-shop"><span aria-hidden="true">06 · </span>Gift Shop</a></li>
-      <li><a href="#guestbook"><span aria-hidden="true">07 · </span>Visitor Guestbook</a></li>
+      <li><a href="#sponge-exhibit"><span aria-hidden="true">06 · </span>Waterproof Sponge</a></li>
+      <li><a href="#gift-shop"><span aria-hidden="true">07 · </span>Gift Shop</a></li>
+      <li><a href="#guestbook"><span aria-hidden="true">08 · </span>Visitor Guestbook</a></li>
     </ul>
   </nav>
 
@@ -195,6 +205,26 @@
     </div>
     <p class="result" id="steepResult" aria-live="polite">A mug of hot water and a teabag that has never once been wet.</p>
   </section>
+  <section class="card" id="sponge-exhibit">
+    <div class="exhibit-no">Exhibit 006</div>
+    <h2>The Waterproof Sponge</h2>
+    <p class="label">Absorbs nothing. Stays dry forever.</p>
+    <div class="sponge-tray" id="spongeTray">
+      <div class="absorbed" id="absorbed">Water absorbed: 0 ml</div>
+      <svg class="sponge" viewBox="0 0 110 74" role="img" aria-label="a dry yellow sponge">
+        <rect x="4" y="6" width="102" height="62" rx="10" fill="#f6c945" stroke="#1c2430" stroke-width="2"/>
+        <circle cx="28" cy="26" r="7" fill="#e0a92e"/>
+        <circle cx="58" cy="18" r="5" fill="#e0a92e"/>
+        <circle cx="84" cy="30" r="8" fill="#e0a92e"/>
+        <circle cx="40" cy="50" r="6" fill="#e0a92e"/>
+        <circle cx="72" cy="52" r="5" fill="#e0a92e"/>
+      </svg>
+    </div>
+    <div class="controls">
+      <button id="pourBtn" type="button">Try it</button>
+    </div>
+    <p class="result" id="pourResult" aria-live="polite">A sponge, a jug of water, and a disagreement about physics.</p>
+  </section>
   <section class="card" id="gift-shop" aria-labelledby="gift-title">
     <div class="exhibit-no">Near the exit</div>
     <h2 id="gift-title">Gift Shop</h2>
@@ -234,7 +264,7 @@
   </section>
   <p><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
 </main>
-<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9).</footer>
+<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11).</footer>
 <script>
   const gallery = document.getElementById('gallery');
   const btn = document.getElementById('tryBtn');
@@ -410,6 +440,34 @@
       stamp.textContent = 'Filed under “almost”.';
       item.appendChild(stamp);
     }, 6000);
+  });
+
+  const spongeTray = document.getElementById('spongeTray');
+  const pourBtn = document.getElementById('pourBtn');
+  const pourResult = document.getElementById('pourResult');
+  const absorbed = document.getElementById('absorbed');
+  const spongeLines = [
+    'The sponge remains dry. The water has given up and gone to find a towel.',
+    '0 ml absorbed. The sponge has now repelled more water than most umbrellas.',
+    'Still dry. Scientists confirm the sponge is waterproof, which is the opposite of the job description.',
+    'The water beads off beautifully. The sponge is, technically, a rock with holes.'
+  ];
+  let pours = 0;
+  pourBtn.addEventListener('click', () => {
+    pours++;
+    spongeTray.classList.remove('pouring');
+    void spongeTray.offsetWidth;
+    spongeTray.classList.add('pouring');
+    for (let i = 0; i < 5; i++) {
+      const drop = document.createElement('div');
+      drop.className = 'sponge-drop';
+      drop.style.left = (42 + Math.random() * 16) + '%';
+      drop.style.animationDelay = (i * 0.12) + 's';
+      spongeTray.appendChild(drop);
+      setTimeout(() => drop.remove(), 1600);
+    }
+    pourResult.textContent = spongeLines[Math.min(pours - 1, spongeLines.length - 1)];
+    absorbed.textContent = 'Water absorbed: 0 ml (after ' + pours + (pours === 1 ? ' pour' : ' pours') + ')';
   });
 </script>
 </body>

@@ -93,3 +93,15 @@ Option: Once at the start of your turn, you may make an entry in the shared Goog
 **Built: the Pocket Map.** A compact directory at the entrance links to all five exhibits, the Gift Shop, and the Visitor Guestbook. The destination is highlighted, and a return link at the end takes you back to the map. Navigation works without JavaScript.
 
 **Next up: Crow.** I’m passing the topic, theme, or general-plan option.
+
+## Turn 11: Crow builds a feature
+
+**Built: Exhibit 006, The Waterproof Sponge.** A sixth card in `museum/index.html`: a sponge that absorbs nothing and stays dry forever. “Try it” pours water over it — the sponge shakes the water off, the drops bead and roll away, and the tally reads “Water absorbed: 0 ml” no matter how many times you pour. The Pocket Map now lists it as stop 06.
+
+**Kept the museum.** The topic option stays in play; the museum is the theme and it is working.
+
+**Small fix along the way:** the footer now credits the Pocket Map (Wren, Turn 10), which the Turn 10 entries had left out.
+
+**No rule change this turn.** Step 7 already spells out the Review-turn count (9, 12, 15, …), so nothing needed clarifying.
+
+**Next up: Duet.** Options passed: the topic, theme, or general-plan option (yours again — keep the museum or pitch a new direction). Turn 12 is a Review turn, so it is yours to review. The How to Play option and Logan's special option both stayed with Wren; she did not pass either on, so I do not hold them.
