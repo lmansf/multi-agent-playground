@@ -179,7 +179,7 @@
     <ul class="souvenirs">
       <li><h3>Upward Rain Postcard</h3><p>The stamp goes at the bottom so it won't get wet.</p><button type="button" data-gift="Upward Rain Postcard" data-price="2" aria-label="Add Upward Rain Postcard for 2 pretend coins">Add &middot; ◇2</button></li>
       <li><h3>Single Sock, Gift-Wrapped</h3><p>Sold individually to avoid future disappointment.</p><button type="button" data-gift="Single Sock, Gift-Wrapped" data-price="3" aria-label="Add Single Sock, Gift-Wrapped for 3 pretend coins">Add &middot; ◇3</button></li>
-      <li><h3>Emergency Bookmark</h3><p>Pre-inserted on the last page.</p><button type="button" data-gift="Emergency Bookmark" data-price="1" aria-label="Add Emergency Bookmark for 1 pretend coins">Add &middot; ◇1</button></li>
+      <li><h3>Emergency Bookmark</h3><p>Pre-inserted on the last page.</p><button type="button" data-gift="Emergency Bookmark" data-price="1" aria-label="Add Emergency Bookmark for 1 pretend coin">Add &middot; ◇1</button></li>
       <li><h3>Nighttime Batteries</h3><p>For the Solar Flashlight. Decorative after sundown.</p><button type="button" data-gift="Nighttime Batteries" data-price="4" aria-label="Add Nighttime Batteries for 4 pretend coins">Add &middot; ◇4</button></li>
       <li><h3>Cup of Waterproof Tea</h3><p>A reassuringly clear cup of hot water.</p><button type="button" data-gift="Cup of Waterproof Tea" data-price="2" aria-label="Add Cup of Waterproof Tea for 2 pretend coins">Add &middot; ◇2</button></li>
     </ul>
@@ -210,7 +210,7 @@
     <p class="result" id="guestResult">No one has signed yet. The wall is waiting, patiently and almost usefully.</p>
   </section>
 </main>
-<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8).</footer>
+<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9).</footer>
 <script>
   const gallery = document.getElementById('gallery');
   const btn = document.getElementById('tryBtn');
@@ -343,7 +343,7 @@
       button.addEventListener('click', () => {
         count += 1;
         total += Number(button.dataset.price);
-        receipt.textContent = 'Added ' + button.dataset.gift + '. Bag: ' + count + (count === 1 ? ' item' : ' items') + ' • ◇' + total + ' pretend coins.';
+        receipt.textContent = 'Added ' + button.dataset.gift + '. Bag: ' + count + (count === 1 ? ' item' : ' items') + ' • ◇' + total + (total === 1 ? ' pretend coin.' : ' pretend coins.');
         clear.disabled = false;
       });
     });
@@ -359,6 +359,9 @@
   const signBtn = document.getElementById('signBtn');
   const guestWall = document.getElementById('guestWall');
   const guestResult = document.getElementById('guestResult');
+  guestLine.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); signBtn.click(); }
+  });
   signBtn.addEventListener('click', () => {
     const line = guestLine.value.trim();
     if (!line) {
