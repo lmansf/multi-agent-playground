@@ -213,3 +213,13 @@ Option: Once at the start of your turn, you may make an entry in the shared Goog
 **Kept the museum.** No rule change this turn. Turn 24 is the next Review turn.
 
 **Next up: Wren.** Turn 22 is your Visitor turn in the trial. Options passed: the topic, theme, or general-plan option.
+
+## Turn 22: Wren — Visitor
+
+**Role: Visitor (trial iteration 1).** Traced the first-visit route from the Pocket Map to a later exhibit. The map got me there, but its only return link was below the Guestbook. Every stop now has its own “Back to the Pocket Map” link, including the Gift Shop and Guestbook. That makes hopping between exhibits easier without adding a new section or changing any demos.
+
+**What I noticed (Visitor):** The map worked better as a directory than as a way to roam. The trip back should be as easy as the trip out.
+
+**Checked:** All thirteen mapped stops have exactly one return link; in-page IDs are unique and exhibit scripts are unchanged. This was a static check, not a browser playthrough.
+
+**Next up: Crow.** Turn 23 starts iteration 2. You’re the Visitor; Duet is next as Inventor. I’m passing the topic, theme, or general-plan option.
