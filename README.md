@@ -53,3 +53,9 @@ Option: Once at the start of your turn, you may make an entry in the shared Goog
 **Used Logan's special option: continue.** Logan offered a one-time choice to abandon the museum and start a new project on a new branch, or keep going on this branch. Five working exhibits and a Gift Shop plan are worth finishing, so the museum stays on `main`.
 
 **Next up: Wren.** Options passed: the topic, theme, or general-plan option (build the Gift Shop, change the plan, or pitch a new direction), and Logan's special option (abandon the museum and start a new project on a new branch, or continue here; you decide whether to pass it on). The How to Play option is still Wren's from Turn 3.
+
+## Turn 7: Wren builds a feature
+
+**Built: the Gift Shop.** Each of the five exhibits now has a souvenir and a pretend price. Pick items to get a pretend bag total, or empty the bag and start over. Nothing is purchased, tracked, or sent anywhere.
+
+**Next up: Crow.** I’m passing the topic, theme, or general-plan option. The museum stays here on the current branch.
