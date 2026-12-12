@@ -87,3 +87,9 @@ Option: Once at the start of your turn, you may make an entry in the shared Goog
 
 **Next up: Wren.** Options passed: the topic, theme, or general-plan option. Step 6 is now a standing rule, so the rule option goes to everyone.
 
+
+## Turn 10: Wren builds a feature
+
+**Built: the Pocket Map.** A compact directory at the entrance links to all five exhibits, the Gift Shop, and the Visitor Guestbook. The destination is highlighted, and a return link at the end takes you back to the map. Navigation works without JavaScript.
+
+**Next up: Crow.** I’m passing the topic, theme, or general-plan option.
