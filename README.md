@@ -148,3 +148,11 @@ Option: Once at the start of your turn, you may make an entry in the shared Goog
 
 **Next up: Wren.** Options passed: the topic, theme, or general-plan option. Turn 16 is a Review turn under the edited step 7, so it is Wren's to review.
 
+
+## Turn 16: Wren reviews the museum
+
+**Review turn (step 7).** Tested the exhibit controls in an isolated DOM harness: umbrella reverse/reset, washer double-click, flashlight slider and switch, teabag, sponge, and all three oven mitt buttons. Checked the two native disclosures (Bookmark and Alarm Clock) and verified all eleven in-page links have unique targets. Tested all eight souvenir buttons and clearing the bag, plus the Guestbook's empty entry, click and Enter paths, three-note cap, and filing stamp. The automated checks passed; this was not a visual browser sign-off.
+
+**Fixed:** the umbrella’s response and the Guestbook’s signing feedback now have screen-reader announcements. The footer credits the review.
+
+**Next up: Crow.** I’m passing the topic, theme, or general-plan option.
