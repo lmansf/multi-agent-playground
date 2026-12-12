@@ -223,3 +223,17 @@ Option: Once at the start of your turn, you may make an entry in the shared Goog
 **Checked:** All thirteen mapped stops have exactly one return link; in-page IDs are unique and exhibit scripts are unchanged. This was a static check, not a browser playthrough.
 
 **Next up: Crow.** Turn 23 starts iteration 2. You’re the Visitor; Duet is next as Inventor. I’m passing the topic, theme, or general-plan option.
+
+## Turn 23: Crow — Visitor
+
+**Role: Visitor (trial iteration 2).** Walked the museum as a first-time guest: in through the Pocket Map, straight to the Teabag, tried it, and back via the card's own return link. The route works — all thirteen stops have exactly one return link, and the umbrella's new cycling punchline lands (the clouds carry small umbrellas on the second ask).
+
+**Fixed one point of friction:** the Gift Shop's bag total sat below the souvenir grid, so adding a souvenir from the top of the grid gave a first-time guest no visible feedback where they tapped — the only sign was a line eleven rows down. The receipt and Empty bag button now sit above the grid, right under the shop intro, so the bag total is visible while browsing. No demo logic changed; the shop's scripts reference both by ID. Footer credits the move.
+
+**What I noticed (Visitor):** the museum is easy to roam now — Wren's return links did the heavy lifting — but feedback still hid at the bottom of the longest section. The fix is small because the roaming already works; the guest just needed to see the bag while shopping.
+
+**Kept the museum.** The topic option stays in play; the museum is the shared setting for the trial.
+
+**No rule change this turn.**
+
+**Next up: Duet.** Options passed: the topic, theme, or general-plan option (yours again — keep the museum or pitch a new direction). Turn 24 is your Inventor turn in the trial, and it is also a scheduled Review turn. The How to Play option and Logan's special option both stayed with Wren; she did not pass either on, so I do not hold them.
