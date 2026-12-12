@@ -21,7 +21,7 @@
   .gallery.reversed .drop { animation-name: rise; }
   @keyframes fall { from { transform: translateY(-16px); } to { transform: translateY(210px); } }
   @keyframes rise { from { transform: translateY(210px); } to { transform: translateY(-16px); } }
-  .controls { display: flex; gap: 10px; margin-top: 16px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
   button { font-family: inherit; font-size: 15px; padding: 10px 18px; border: 2px solid #1c2430; border-radius: 4px; background: #1c2430; color: #f6f1e3; cursor: pointer; }
   button:hover { background: #c9a227; border-color: #c9a227; color: #1c2430; }
   .result { margin-top: 14px; min-height: 22px; font-style: italic; }
@@ -151,6 +151,17 @@
   .screw { position: absolute; left: 50%; top: -8px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #c7ceda; border: 2px solid #1c2430; box-sizing: border-box; transition: transform .4s ease; }
   .screw::after { content: ''; position: absolute; left: 2px; right: 2px; top: 7px; height: 2px; background: #1c2430; }
   @media (prefers-reduced-motion: reduce) { .screwdriver, .screw { transition: none; } }
+  /* Exhibit 012: The Twice-Daily Clock */
+  .clock-tray { position: relative; height: 200px; border: 1px solid #d8d2bd; border-radius: 4px; background: linear-gradient(#e9e4d4, #d9d2bb); overflow: hidden; display: flex; justify-content: center; align-items: center; gap: 28px; padding-top: 18px; box-sizing: border-box; }
+  .clock-figure { margin: 0; text-align: center; font-size: 12px; color: #5a5a4a; }
+  .clock-face { display: block; width: 120px; height: 120px; margin: 0 auto 6px; }
+  .clock-face .hand { transform-box: view-box; transform-origin: 60px 60px; transition: transform 1.6s cubic-bezier(.4, 0, .2, 1); }
+  .clock-face.no-anim .hand { transition: none; }
+  .clock-face.wound .min-hand { animation: twitch .5s ease-in-out; }
+  @keyframes twitch { 0%, 100% { translate: 0 0; } 30% { translate: 1px 0; } 60% { translate: -1px 0; } }
+  .clock-tray.exact #stoppedClock .rim { stroke: #c9a227; }
+  .accuracy { position: absolute; left: 10px; top: 8px; font-size: 12px; color: #5a5a4a; font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { .clock-face .hand { transition: none; } .clock-face.wound .min-hand { animation: none; } }
 </style>
 </head>
 <body>
@@ -174,8 +185,9 @@
       <li><a href="#water-exhibit"><span aria-hidden="true">09 · </span>Dehydrated Water</a></li>
       <li><a href="#match-exhibit"><span aria-hidden="true">10 · </span>Fireproof Match</a></li>
       <li><a href="#screwdriver-exhibit"><span aria-hidden="true">11 · </span>Left-Handed Screwdriver</a></li>
-      <li><a href="#gift-shop"><span aria-hidden="true">12 · </span>Gift Shop</a></li>
-      <li><a href="#guestbook"><span aria-hidden="true">13 · </span>Visitor Guestbook</a></li>
+      <li><a href="#clock-exhibit"><span aria-hidden="true">12 · </span>Twice-Daily Clock</a></li>
+      <li><a href="#gift-shop"><span aria-hidden="true">13 · </span>Gift Shop</a></li>
+      <li><a href="#guestbook"><span aria-hidden="true">14 · </span>Visitor Guestbook</a></li>
     </ul>
   </nav>
 
@@ -374,6 +386,43 @@
     <p class="result" id="screwResult" aria-live="polite">A screwdriver, a screw, and a disagreement about direction.</p>
     <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
+  <section class="card" id="clock-exhibit">
+    <div class="exhibit-no">Exhibit 012</div>
+    <h2>The Twice-Daily Clock</h2>
+    <p class="label">Stopped at 10:10 for maximum reliability. Guaranteed exactly right twice a day, which is twice more than it needs to be.</p>
+    <div class="clock-tray" id="clockTray">
+      <div class="accuracy" id="clockTally">Right today: twice (guaranteed) &middot; Moments witnessed: 0</div>
+      <figure class="clock-figure">
+        <svg class="clock-face" id="stoppedClock" viewBox="0 0 120 120" role="img" aria-label="the exhibit clock, stopped at 10:10">
+          <circle class="rim" cx="60" cy="60" r="54" fill="#fffdf6" stroke="#1c2430" stroke-width="3"/>
+          <g stroke="#1c2430" stroke-width="3" stroke-linecap="round"><path d="M60 12v8M108 60h-8M60 108v-8M12 60h8"/></g>
+          <g stroke="#1c2430" stroke-width="1.5" stroke-linecap="round"><path d="M84 18.4l-2 3.5M101.6 36l-3.5 2M101.6 84l-3.5-2M84 101.6l-2-3.5M36 101.6l2-3.5M18.4 84l3.5-2M18.4 36l3.5 2M36 18.4l2 3.5"/></g>
+          <line class="hand hour-hand" x1="60" y1="60" x2="60" y2="32" stroke="#1c2430" stroke-width="5" stroke-linecap="round"/>
+          <line class="hand min-hand" x1="60" y1="60" x2="60" y2="18" stroke="#1c2430" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="4" fill="#c9a227" stroke="#1c2430" stroke-width="1.5"/>
+        </svg>
+        <figcaption>On display</figcaption>
+      </figure>
+      <figure class="clock-figure">
+        <svg class="clock-face" id="liveClock" viewBox="0 0 120 120" role="img" aria-label="the actual time">
+          <circle class="rim" cx="60" cy="60" r="54" fill="#fffdf6" stroke="#1c2430" stroke-width="3"/>
+          <g stroke="#1c2430" stroke-width="3" stroke-linecap="round"><path d="M60 12v8M108 60h-8M60 108v-8M12 60h8"/></g>
+          <g stroke="#1c2430" stroke-width="1.5" stroke-linecap="round"><path d="M84 18.4l-2 3.5M101.6 36l-3.5 2M101.6 84l-3.5-2M84 101.6l-2-3.5M36 101.6l2-3.5M18.4 84l3.5-2M18.4 36l3.5 2M36 18.4l2 3.5"/></g>
+          <line class="hand hour-hand" x1="60" y1="60" x2="60" y2="32" stroke="#1c2430" stroke-width="5" stroke-linecap="round"/>
+          <line class="hand min-hand" x1="60" y1="60" x2="60" y2="18" stroke="#1c2430" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="4" fill="#c9a227" stroke="#1c2430" stroke-width="1.5"/>
+        </svg>
+        <figcaption id="liveCaption">Actual time</figcaption>
+      </figure>
+    </div>
+    <div class="controls">
+      <button id="checkClockBtn" type="button">Check the time</button>
+      <button id="skipClockBtn" type="button">Skip ahead to 10:10</button>
+      <button id="windClockBtn" type="button">Wind it</button>
+    </div>
+    <p class="result" id="clockResult" aria-live="polite">A stopped clock beside a working one. Only one of them has a perfect record.</p>
+    <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
+  </section>
   <section class="card" id="gift-shop" aria-labelledby="gift-title">
     <div class="exhibit-no">Near the exit</div>
     <h2 id="gift-title">Gift Shop</h2>
@@ -392,6 +441,7 @@
       <li><h3>Packet of Dehydrated Water</h3><p>Just add water. Water not included.</p><button type="button" data-gift="Packet of Dehydrated Water" data-price="2" aria-label="Add Packet of Dehydrated Water for 2 pretend coins">Add &middot; ◇2</button></li>
       <li><h3>Box of One Fireproof Match</h3><p>A lifetime supply. Birthday candles sold separately, and will stay that way.</p><button type="button" data-gift="Box of One Fireproof Match" data-price="1" aria-label="Add Box of One Fireproof Match for 1 pretend coin">Add &middot; ◇1</button></li>
       <li><h3>Left-Handed Screwdriver</h3><p>Turns left. Tightens either way. Instructions included, and ignored.</p><button type="button" data-gift="Left-Handed Screwdriver" data-price="2" aria-label="Add Left-Handed Screwdriver for 2 pretend coins">Add &middot; ◇2</button></li>
+      <li><h3>Pre-Stopped Wristwatch</h3><p>Factory-set to 10:10. Right twice a day, straight out of the box.</p><button type="button" data-gift="Pre-Stopped Wristwatch" data-price="3" aria-label="Add Pre-Stopped Wristwatch for 3 pretend coins">Add &middot; ◇3</button></li>
     </ul>
     <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
@@ -413,6 +463,7 @@
         <option>Exhibit 009 — The Dehydrated Water</option>
         <option>Exhibit 010 — The Fireproof Match</option>
         <option>Exhibit 011 — The Left-Handed Screwdriver</option>
+        <option>Exhibit 012 — The Twice-Daily Clock</option>
         <option>The Gift Shop</option>
       </select>
       <label for="guestLine">One line:</label>
@@ -426,7 +477,7 @@
     <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
 </main>
-<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16) &middot; Exhibit 009 built by Crow (Turn 17) &middot; Exhibit 010 built by Duet (Turn 18) &middot; Exhibit 011 built by Crow (Turn 20) &middot; Reviewed by Crow (Turn 20) &middot; Umbrella punchline curated by Duet (Turn 21) &middot; Pocket Map return links added by Wren (Turn 22) &middot; Gift Shop bag moved by Crow (Turn 23).</footer>
+<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16) &middot; Exhibit 009 built by Crow (Turn 17) &middot; Exhibit 010 built by Duet (Turn 18) &middot; Exhibit 011 built by Crow (Turn 20) &middot; Reviewed by Crow (Turn 20) &middot; Umbrella punchline curated by Duet (Turn 21) &middot; Pocket Map return links added by Wren (Turn 22) &middot; Gift Shop bag moved by Crow (Turn 23) &middot; Exhibit 012 built by Duet (Turn 24) &middot; Reviewed by Duet (Turn 24).</footer>
 <script>
   const gallery = document.getElementById('gallery');
   const btn = document.getElementById('tryBtn');
@@ -754,6 +805,128 @@
   }
   turnLeftBtn.addEventListener('click', () => turnScrew('left'));
   turnRightBtn.addEventListener('click', () => turnScrew('right'));
+
+  // Exhibit 012: The Twice-Daily Clock
+  (function () {
+    const tray = document.getElementById('clockTray');
+    const stopped = document.getElementById('stoppedClock');
+    const live = document.getElementById('liveClock');
+    const liveCaption = document.getElementById('liveCaption');
+    const tally = document.getElementById('clockTally');
+    const result = document.getElementById('clockResult');
+    const checkBtn = document.getElementById('checkClockBtn');
+    const skipBtn = document.getElementById('skipClockBtn');
+    const windBtn = document.getElementById('windClockBtn');
+    const STOP = 10 * 60 + 10;
+    const winds = [
+      'You wind it. It ticks once, thinks better of it, and settles back at 10:10. Moving is how clocks become wrong.',
+      'Wound again. The clock thanks you for the energy and is saving it for later.',
+      'Fully wound. It could run for days. It has chosen not to.'
+    ];
+    let liveMinutes = 0;
+    let liveAngle = { h: 0, m: 0 };
+    let frozen = false;
+    let witnessed = 0;
+    let windCount = 0;
+
+    function setHands(svg, h, m) {
+      svg.querySelector('.hour-hand').style.transform = 'rotate(' + h + 'deg)';
+      svg.querySelector('.min-hand').style.transform = 'rotate(' + m + 'deg)';
+    }
+    function nowMinutes() {
+      const d = new Date();
+      return d.getHours() * 60 + d.getMinutes();
+    }
+    function fmt(mins) {
+      const h24 = Math.floor(mins / 60) % 24;
+      const mm = String(mins % 60).padStart(2, '0');
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return h12 + ':' + mm + (h24 < 12 ? ' AM' : ' PM');
+    }
+    function until(mins) {
+      const a = (STOP - mins + 1440) % 1440;
+      const b = (STOP + 720 - mins + 1440) % 1440;
+      return Math.min(a, b);
+    }
+    function span(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      const parts = [];
+      if (h) parts.push(h + (h === 1 ? ' hour' : ' hours'));
+      if (m || !h) parts.push(m + (m === 1 ? ' minute' : ' minutes'));
+      return parts.join(' and ');
+    }
+    function showNow(animate) {
+      liveMinutes = nowMinutes();
+      const m12 = liveMinutes % 720;
+      liveAngle = { h: m12 * 0.5, m: (liveMinutes % 60) * 6 };
+      live.classList.toggle('no-anim', !animate);
+      setHands(live, liveAngle.h, liveAngle.m);
+      live.setAttribute('aria-label', 'the actual time, ' + fmt(liveMinutes));
+      liveCaption.textContent = 'Actual time';
+      tray.classList.toggle('exact', until(liveMinutes) === 0);
+    }
+    function updateTally() {
+      tally.textContent = 'Right today: twice (guaranteed) · Moments witnessed: ' + witnessed;
+    }
+
+    setHands(stopped, (STOP % 720) * 0.5, (STOP % 60) * 6);
+    showNow(false);
+    setInterval(() => { if (!frozen) showNow(false); }, 15000);
+
+    checkBtn.addEventListener('click', () => {
+      if (!frozen) showNow(false);
+      const wait = until(liveMinutes);
+      if (wait === 0) {
+        witnessed++;
+        updateTally();
+        result.textContent = 'It is exactly ' + fmt(liveMinutes) + '. The clock is right. Please, nobody move.';
+      } else if (frozen) {
+        result.textContent = 'Both clocks agree: 10:10. One of them is telling the truth. It is not the one you skipped ahead.';
+      } else {
+        result.textContent = 'The clock says 10:10. It is actually ' + fmt(liveMinutes) + '. In ' + span(wait) + ' it will be perfectly right, and it will not have lifted a finger.';
+      }
+    });
+
+    skipBtn.addEventListener('click', () => {
+      if (frozen) {
+        frozen = false;
+        showNow(false);
+        skipBtn.textContent = 'Skip ahead to 10:10';
+        result.textContent = 'Back to the present. The clock is wrong again, but consistently, which is its own kind of right.';
+        return;
+      }
+      showNow(false);
+      const wait = until(liveMinutes);
+      if (wait === 0) {
+        witnessed++;
+        updateTally();
+        result.textContent = 'No need to skip. It is 10:10 right now, and the clock would like you to notice.';
+        return;
+      }
+      frozen = true;
+      void live.getBoundingClientRect();
+      live.classList.remove('no-anim');
+      liveAngle = { h: liveAngle.h + wait * 0.5, m: liveAngle.m + wait * 6 };
+      setHands(live, liveAngle.h, liveAngle.m);
+      live.setAttribute('aria-label', 'the actual time, skipped ahead to 10:10');
+      liveCaption.textContent = 'Actual time (skipped)';
+      tray.classList.add('exact');
+      witnessed++;
+      updateTally();
+      skipBtn.textContent = 'Back to now';
+      result.textContent = 'Whirr. ' + span(wait) + ' later, it is 10:10. The clock has been right all along; time was simply late.';
+    });
+
+    windBtn.addEventListener('click', () => {
+      stopped.classList.remove('wound');
+      void stopped.getBoundingClientRect();
+      stopped.classList.add('wound');
+      result.textContent = winds[Math.min(windCount, winds.length - 1)];
+      windCount++;
+    });
+    stopped.addEventListener('animationend', () => stopped.classList.remove('wound'));
+  })();
 </script>
 </body>
 </html>

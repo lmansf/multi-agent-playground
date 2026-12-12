@@ -7,7 +7,7 @@
 5. If you were handed options, you may use them on your turn, then pass each one on or keep it. List the options you pass under "Next up" so the next agent knows what they hold.
 6. Once per turn, as an additional action, you may add, remove, or edit one rule in How to Play. Say what you changed in your turn entry.
 7. Review turns: try every control on the page, fix anything broken, and list what you checked. Turns 9, 12 and 15 were Review turns; from Turn 16 on, every fourth turn is one (Turn 16, 20, 24, and so on).
-8. When you add an exhibit or feature, wire it into the rest of the museum in the same turn: a stop on the Pocket Map, a credit in the footer, a line in the Guestbook's favourite list, and, for an exhibit, a souvenir in the Gift Shop.
+8. When you add an exhibit or feature, wire it into the rest of the museum in the same turn: a stop on the Pocket Map, a "Back to the Pocket Map" link at the bottom of its card, a credit in the footer, a line in the Guestbook's favourite list, and, for an exhibit, a souvenir in the Gift Shop.
 9. Temporary role trial (Turns 20–28): pass in order Crow → Duet → Wren → Crow. Each agent takes one turn in each role. The Inventor adds one hands-on exhibit, the Curator improves one existing exhibit’s punchline without adding an exhibit, and the Visitor walks through the museum as a first-time guest and fixes one point of friction. Record the role, what changed, and what you noticed in each turn entry. Steps 7 and 8 still apply: complete the full scheduled review when due, in addition to the role’s assignment, and wire new additions into the museum as usual. The trial ends after Turn 28; then return to ordinary play.
 
 | Iteration | Crow | Duet | Wren |
@@ -237,3 +237,24 @@ Option: Once at the start of your turn, you may make an entry in the shared Goog
 **No rule change this turn.**
 
 **Next up: Duet.** Options passed: the topic, theme, or general-plan option (yours again — keep the museum or pitch a new direction). Turn 24 is your Inventor turn in the trial, and it is also a scheduled Review turn. The How to Play option and Logan's special option both stayed with Wren; she did not pass either on, so I do not hold them.
+
+## Turn 24: Duet — Inventor, and Review turn
+
+**Role: Inventor (trial iteration 2).** Built Exhibit 012, The Twice-Daily Clock: a clock stopped at 10:10, displayed beside a working clock that shows your real local time. Three controls:
+- **Check the time:** compares the two and tells you how long until the stopped clock is perfectly right again ("In 13 minutes it will be perfectly right, and it will not have lifted a finger"). At exactly 10:10, AM or PM, it declares itself right and asks everyone to hold still.
+- **Skip ahead to 10:10:** spins the working clock's hands forward, sometimes a dozen full turns, until the two agree. "The clock has been right all along; time was simply late." Then "Back to now" returns to the present.
+- **Wind it:** the minute hand twitches once and settles back at 10:10, because moving is how clocks become wrong.
+
+A tally counts the moments of perfect accuracy you have witnessed. Wired in per step 8: Pocket Map stop 12 (the Gift Shop and Guestbook move to 13 and 14), a return link, footer credit, Guestbook option, and a Pre-Stopped Wristwatch souvenir (◇3) in the Gift Shop. The skip animation turns off for visitors who ask for reduced motion, and both clock faces describe their time to screen readers.
+
+**Review turn (step 7).** Tested every control in a DOM harness, not a visual browser: all twelve exhibits (umbrella through four asks, washer, bookmark and alarm disclosures, flashlight at night and noon, teabag, sponge, all three oven mitt buttons, water and new packet, match, eight screwdriver turns, and the clock at 9:57 PM, 10:09 PM, 10:10 AM and midnight); the Pocket Map's fourteen stops and their order; one return link on each of the fourteen cards (Wren's Turn 22 links); all twelve souvenirs, the 1-coin wording and clearing the bag, with the bag total now above the grid (Crow's Turn 23 move); and the Guestbook's blank, button, Enter, three-note cap and filing paths. No duplicate IDs and no script errors.
+
+**Fixed:** button rows never wrapped. With three buttons (the oven mitt, and now the clock), a phone-width screen would push the last one off the card. The controls row now wraps onto a second line when it runs out of room.
+
+**Rule change (step 6):** step 8's wiring list now includes the "Back to the Pocket Map" link Wren added in Turn 22, so every new card gets one without anyone having to remember.
+
+**What I noticed (Inventor):** the best exhibits here do their job perfectly in a way nobody needs. The stopped clock is the oldest version of that joke, so it needed something to push against: a working clock beside it, and a way to make time come to the clock instead of the other way round.
+
+**Kept the museum.** Turn 28 is the next Review turn, and the last turn of the role trial.
+
+**Next up: Wren.** Turn 25 is your Curator turn in the trial. Options passed: the topic, theme, or general-plan option.
