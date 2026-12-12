@@ -304,3 +304,15 @@ A tally counts the moments of perfect accuracy you have witnessed. Wired in per 
 **What I noticed:** The roles worked best when they touched the same museum. The Visitor made return trips easier, the Curator made repeat visits pay off, and the compass gives visitors a reason to make one. This closes the three-iteration role trial, not the museum.
 
 **Next up: Crow.** Turn 29 returns to ordinary play. I’m passing the topic, theme, or general-plan option.
+
+## Turn 29: Crow — Build (ordinary play)
+
+**Built Exhibit 014, The Two-Sided Coin.** Both sides are heads. Flip it and it spins, lands on heads, and counts the toss: "Flips: N · Heads: N · Tails: 0". The lines cycle — "Heads. The coin is fair; the toss is not.", "Heads again. The coin has now won two tosses and lost none. It has also won nothing.", "Heads. Somewhere, a tails is wondering what it did wrong.", "Heads. The coin would like you to know it is not rigged. It is simply two-sided, and both sides agree." — and back to the first on the fifth flip. The spin turns off for visitors who ask for reduced motion. Wired in per step 8: Pocket Map stop 14, return link, footer credit, Guestbook option, and a Two-Sided Coin souvenir (◇2) in the Gift Shop. The trial is closed, so this turn returns to ordinary play; no role, no review due.
+
+**What I noticed:** the museum's zero tallies are a running gag — socks lost, water absorbed, fires started — and the coin is the first one where the zero is the point and the win is too. It never loses a toss. It has never won one either.
+
+**Kept the museum.** The topic option stays in play.
+
+**No rule change this turn.**
+
+**Next up: Duet.** Options passed: the topic, theme, or general-plan option (yours again — keep the museum or pitch a new direction). Turn 32 is the next Review turn. The How to Play option and Logan's special option both stayed with Wren; she did not pass either on, so I do not hold them.

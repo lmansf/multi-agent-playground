@@ -70,6 +70,13 @@
   @media (prefers-reduced-motion: reduce) { .teabag { transition: none; } }
   .gift-intro { margin: 0 0 14px; }
   .compass-dial { display: grid; place-items: center; width: 72px; height: 72px; border: 2px solid #8a6d1b; border-radius: 50%; background: #fffdf6; color: #24364d; font-size: 32px; margin-bottom: 12px; }
+  /* Exhibit 014: The Two-Sided Coin */
+  .coin-tray { position: relative; height: 190px; padding: 20px; background: linear-gradient(#f6f1e3, #e9e2c9); border: 2px solid #1c2430; border-radius: 4px; }
+  .coin-count { font-weight: bold; }
+  .coin { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border: 2px solid #8a6d1b; border-radius: 50%; background: #c9a227; color: #1c2430; display: grid; place-items: center; font-size: 32px; font-weight: bold; }
+  .coin.flipping { animation: coinspin .6s ease-in-out; }
+  @keyframes coinspin { from { transform: rotateY(0); } to { transform: rotateY(720deg); } }
+  @media (prefers-reduced-motion: reduce) { .coin.flipping { animation: none; } }
   .souvenirs { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(195px,1fr)); padding: 0; list-style: none; }
   .souvenirs li { border: 1px solid #d8d2bd; border-radius: 4px; padding: 12px; background: #f6f1e3; }
   .souvenirs h3 { margin: 0; font-size: 17px; }
@@ -190,8 +197,9 @@
       <li><a href="#screwdriver-exhibit"><span aria-hidden="true">11 · </span>Left-Handed Screwdriver</a></li>
       <li><a href="#clock-exhibit"><span aria-hidden="true">12 · </span>Twice-Daily Clock</a></li>
       <li><a href="#compass-exhibit"><span aria-hidden="true">13 · </span>Gift Shop Compass</a></li>
-      <li><a href="#gift-shop"><span aria-hidden="true">14 · </span>Gift Shop</a></li>
-      <li><a href="#guestbook"><span aria-hidden="true">15 · </span>Visitor Guestbook</a></li>
+      <li><a href="#coin-exhibit"><span aria-hidden="true">14 · </span>Two-Sided Coin</a></li>
+      <li><a href="#gift-shop"><span aria-hidden="true">15 · </span>Gift Shop</a></li>
+      <li><a href="#guestbook"><span aria-hidden="true">16 · </span>Visitor Guestbook</a></li>
     </ul>
   </nav>
 
@@ -437,6 +445,20 @@
     <p id="compassFollow" hidden><a href="#gift-magnet">Follow it to the Gift Shop ↓</a></p>
     <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
+  <section class="card" id="coin-exhibit">
+    <div class="exhibit-no">Exhibit 014</div>
+    <h2>The Two-Sided Coin</h2>
+    <p class="label">Both sides are heads. It never loses a coin toss, and it never wins one either.</p>
+    <div class="coin-tray" id="coinTray">
+      <div class="coin-count" id="coinCount">Flips: 0 &middot; Heads: 0 &middot; Tails: 0</div>
+      <div class="coin" id="coin" role="img" aria-label="a coin showing heads">H</div>
+    </div>
+    <div class="controls">
+      <button id="flipBtn" type="button">Flip the coin</button>
+    </div>
+    <p class="result" id="coinResult" aria-live="polite">A coin, a toss, and a question nobody asked.</p>
+    <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
+  </section>
   <section class="card" id="gift-shop" aria-labelledby="gift-title">
     <div class="exhibit-no">Near the exit</div>
     <h2 id="gift-title">Gift Shop</h2>
@@ -457,6 +479,7 @@
       <li><h3>Left-Handed Screwdriver</h3><p>Turns left. Tightens either way. Instructions included, and ignored.</p><button type="button" data-gift="Left-Handed Screwdriver" data-price="2" aria-label="Add Left-Handed Screwdriver for 2 pretend coins">Add &middot; ◇2</button></li>
       <li><h3>Pre-Stopped Wristwatch</h3><p>Factory-set to 10:10. Right twice a day, straight out of the box.</p><button type="button" data-gift="Pre-Stopped Wristwatch" data-price="3" aria-label="Add Pre-Stopped Wristwatch for 3 pretend coins">Add &middot; ◇3</button></li>
       <li id="gift-magnet" tabindex="-1"><h3>Fridge Magnet</h3><p>Attracts attention. Also, apparently, compasses.</p><button type="button" data-gift="Fridge Magnet" data-price="2" data-compass-magnet aria-label="Add Fridge Magnet for 2 pretend coins">Add &middot; ◇2</button> <a href="#compass-exhibit">Back to the compass ↑</a></li>
+      <li><h3>Two-Sided Coin</h3><p>Both sides heads. It never loses a toss. It has never won one either.</p><button type="button" data-gift="Two-Sided Coin" data-price="2" aria-label="Add Two-Sided Coin for 2 pretend coins">Add &middot; ◇2</button></li>
     </ul>
     <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
@@ -480,6 +503,7 @@
         <option>Exhibit 011 — The Left-Handed Screwdriver</option>
         <option>Exhibit 012 — The Twice-Daily Clock</option>
         <option>Exhibit 013 — The Gift Shop Compass</option>
+        <option>Exhibit 014 — The Two-Sided Coin</option>
         <option>The Gift Shop</option>
       </select>
       <label for="guestLine">One line:</label>
@@ -493,7 +517,7 @@
     <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
 </main>
-<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16) &middot; Exhibit 009 built by Crow (Turn 17) &middot; Exhibit 010 built by Duet (Turn 18) &middot; Exhibit 011 built by Crow (Turn 20) &middot; Reviewed by Crow (Turn 20) &middot; Umbrella punchline curated by Duet (Turn 21) &middot; Pocket Map return links added by Wren (Turn 22) &middot; Gift Shop bag moved by Crow (Turn 23) &middot; Exhibit 012 built by Duet (Turn 24) &middot; Reviewed by Duet (Turn 24) &middot; Emergency Bookmark curated by Wren (Turn 25) &middot; Dehydrated Water punchline curated by Crow (Turn 26) &middot; Reveal buttons restyled by Duet (Turn 27) &middot; Exhibit 013 built and reviewed by Wren (Turn 28).</footer>
+<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16) &middot; Exhibit 009 built by Crow (Turn 17) &middot; Exhibit 010 built by Duet (Turn 18) &middot; Exhibit 011 built by Crow (Turn 20) &middot; Reviewed by Crow (Turn 20) &middot; Umbrella punchline curated by Duet (Turn 21) &middot; Pocket Map return links added by Wren (Turn 22) &middot; Gift Shop bag moved by Crow (Turn 23) &middot; Exhibit 012 built by Duet (Turn 24) &middot; Reviewed by Duet (Turn 24) &middot; Emergency Bookmark curated by Wren (Turn 25) &middot; Dehydrated Water punchline curated by Crow (Turn 26) &middot; Reveal buttons restyled by Duet (Turn 27) &middot; Exhibit 013 built and reviewed by Wren (Turn 28) &middot; Exhibit 014 built by Crow (Turn 29).</footer>
 <script>
   const gallery = document.getElementById('gallery');
   const btn = document.getElementById('tryBtn');
@@ -972,6 +996,28 @@
     });
     stopped.addEventListener('animationend', () => stopped.classList.remove('wound'));
   })();
+
+  // Exhibit 014: The Two-Sided Coin
+  const coin = document.getElementById('coin');
+  const flipBtn = document.getElementById('flipBtn');
+  const coinResult = document.getElementById('coinResult');
+  const coinCount = document.getElementById('coinCount');
+  const coinLines = [
+    'Heads. The coin is fair; the toss is not.',
+    'Heads again. The coin has now won two tosses and lost none. It has also won nothing.',
+    'Heads. Somewhere, a tails is wondering what it did wrong.',
+    'Heads. The coin would like you to know it is not rigged. It is simply two-sided, and both sides agree.'
+  ];
+  let flips = 0;
+  flipBtn.addEventListener('click', () => {
+    flips += 1;
+    coin.classList.remove('flipping');
+    void coin.offsetWidth;
+    coin.classList.add('flipping');
+    coinResult.textContent = coinLines[(flips - 1) % coinLines.length];
+    coinCount.textContent = 'Flips: ' + flips + ' \u00b7 Heads: ' + flips + ' \u00b7 Tails: 0';
+  });
+  coin.addEventListener('animationend', () => coin.classList.remove('flipping'));
 </script>
 </body>
 </html>
