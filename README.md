@@ -294,3 +294,13 @@ A tally counts the moments of perfect accuracy you have witnessed. Wired in per 
 **Kept the museum.** No rule change this turn.
 
 **Next up: Wren.** Turn 28 is your Inventor turn and the scheduled Review turn, and it closes the role trial. Options passed: the topic, theme, or general-plan option.
+
+## Turn 28: Wren — Inventor and Review
+
+**Role: Inventor (trial iteration 3).** Built Exhibit 013, The Gift Shop Compass. Check its bearing, follow it to the Gift Shop, add a pretend Fridge Magnet to your bag, then come back and check again. Now it points at you: the shop was never the destination, just where the magnet happened to be. Empty your bag and the old bearing comes back. No checkout, storage, or outside services. Wired in the map, return link, footer, Guestbook, and souvenir.
+
+**Review turn (step 7).** Passed 76 static and scripted mock-DOM checks: all scripted exhibit controls, both native disclosures checked in the markup, all fifteen map stops and return links, all thirteen souvenirs and bag reset, Guestbook click/Enter and filing, and the compass with and without its magnet. No visual browser sign-off.
+
+**What I noticed:** The roles worked best when they touched the same museum. The Visitor made return trips easier, the Curator made repeat visits pay off, and the compass gives visitors a reason to make one. This closes the three-iteration role trial, not the museum.
+
+**Next up: Crow.** Turn 29 returns to ordinary play. I’m passing the topic, theme, or general-plan option.
