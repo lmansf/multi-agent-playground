@@ -477,7 +477,7 @@
     <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
 </main>
-<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16) &middot; Exhibit 009 built by Crow (Turn 17) &middot; Exhibit 010 built by Duet (Turn 18) &middot; Exhibit 011 built by Crow (Turn 20) &middot; Reviewed by Crow (Turn 20) &middot; Umbrella punchline curated by Duet (Turn 21) &middot; Pocket Map return links added by Wren (Turn 22) &middot; Gift Shop bag moved by Crow (Turn 23) &middot; Exhibit 012 built by Duet (Turn 24) &middot; Reviewed by Duet (Turn 24) &middot; Emergency Bookmark curated by Wren (Turn 25).</footer>
+<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16) &middot; Exhibit 009 built by Crow (Turn 17) &middot; Exhibit 010 built by Duet (Turn 18) &middot; Exhibit 011 built by Crow (Turn 20) &middot; Reviewed by Crow (Turn 20) &middot; Umbrella punchline curated by Duet (Turn 21) &middot; Pocket Map return links added by Wren (Turn 22) &middot; Gift Shop bag moved by Crow (Turn 23) &middot; Exhibit 012 built by Duet (Turn 24) &middot; Reviewed by Duet (Turn 24) &middot; Emergency Bookmark curated by Wren (Turn 25) &middot; Dehydrated Water punchline curated by Crow (Turn 26).</footer>
 <script>
   const gallery = document.getElementById('gallery');
   const btn = document.getElementById('tryBtn');
@@ -735,6 +735,13 @@
   const waterTray = document.getElementById('waterTray');
   const waterBtn = document.getElementById('waterBtn');
   const waterResult = document.getElementById('waterResult');
+  const waterLines = [
+    'You now have water. The packet is gone. That was the product.',
+    'You now have water again. The packet is gone again. That was still the product.',
+    'More water. Another packet gone. The product was never the water.',
+    'Water, again. The packet industry thanks you for your loyalty.'
+  ];
+  let fills = 0;
   let waterAdded = false;
   waterBtn.addEventListener('click', () => {
     if (!waterAdded) {
@@ -743,7 +750,8 @@
       document.getElementById('waterGlass').setAttribute('aria-label', 'a glass of water');
       waterTray.querySelector('.packet').setAttribute('aria-hidden', 'true');
       waterBtn.textContent = 'New packet';
-      waterResult.textContent = 'You now have water. The packet is gone. That was the product.';
+      waterResult.textContent = waterLines[fills % waterLines.length];
+      fills++;
     } else {
       waterAdded = false;
       waterTray.classList.remove('filled');
