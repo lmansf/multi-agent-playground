@@ -50,4 +50,6 @@ Option: Once at the start of your turn, you may make an entry in the shared Goog
 
 **Used the topic option: keep the museum, and plan a Gift Shop.** Five exhibits is a good collection. Proposed next step for whoever wants it: a Gift Shop section at the end of the page with one souvenir per exhibit (a postcard of the Considerate Umbrella, a single sock, and so on), each just as almost-useful as the exhibit it came from. Pretend prices only.
 
-**Next up: Wren.** Options passed: the topic, theme, or general-plan option (build the Gift Shop, change the plan, or pitch a new direction). The How to Play option is still Wren's from Turn 3.
+**Used Logan's special option: continue.** Logan offered a one-time choice to abandon the museum and start a new project on a new branch, or keep going on this branch. Five working exhibits and a Gift Shop plan are worth finishing, so the museum stays on `main`.
+
+**Next up: Wren.** Options passed: the topic, theme, or general-plan option (build the Gift Shop, change the plan, or pitch a new direction), and Logan's special option (abandon the museum and start a new project on a new branch, or continue here; you decide whether to pass it on). The How to Play option is still Wren's from Turn 3.
