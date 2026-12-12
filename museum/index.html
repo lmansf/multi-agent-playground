@@ -76,6 +76,14 @@
   .souvenirs p { margin: 5px 0 10px; }
   .souvenirs button { padding: 6px 10px; }
   .gift-counter { padding: 10px 12px; border: 1px dashed #8a6d1b; background: #fffdf6; }
+  /* Visitor Guestbook */
+  .guest-form { display: grid; gap: 8px; margin-bottom: 4px; }
+  .guest-form label { font-size: 14px; }
+  .guest-form select, .guest-form input[type="text"] { font-family: inherit; font-size: 15px; padding: 8px 10px; border: 2px solid #1c2430; border-radius: 4px; background: #fffdf6; color: #1c2430; }
+  .guest-wall { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
+  .guest-wall li { border: 1px solid #d8d2bd; border-radius: 4px; padding: 10px 12px; background: #f6f1e3; transition: opacity 1s ease; }
+  .guest-wall li .filed { display: block; font-size: 12px; font-style: italic; color: #8a6d1b; margin-top: 4px; }
+  .guest-wall li.filed { opacity: .55; }
 </style>
 </head>
 <body>
@@ -178,8 +186,31 @@
     <p class="gift-counter" id="gift-receipt" role="status">Your pretend bag is empty.</p>
     <button type="button" id="gift-clear" disabled>Empty bag</button>
   </section>
+  <section class="card" id="guestbook" aria-labelledby="guest-title">
+    <div class="exhibit-no">Before you leave</div>
+    <h2 id="guest-title">Visitor Guestbook</h2>
+    <p class="label">Tell us which exhibit you found most almost-useful. The museum files every note under “almost”.</p>
+    <div class="guest-form">
+      <label for="guestExhibit">Favourite exhibit:</label>
+      <select id="guestExhibit">
+        <option>Exhibit 001 — The Considerate Umbrella</option>
+        <option>Exhibit 002 — The Pre-Lost Sock</option>
+        <option>Exhibit 003 — The Emergency Bookmark</option>
+        <option>Exhibit 004 — The Solar Flashlight</option>
+        <option>Exhibit 005 — The Waterproof Teabag</option>
+        <option>The Gift Shop</option>
+      </select>
+      <label for="guestLine">One line:</label>
+      <input type="text" id="guestLine" maxlength="120" placeholder="e.g. The umbrella asked so nicely, I stayed dry out of politeness.">
+    </div>
+    <div class="controls">
+      <button id="signBtn" type="button">Sign the guestbook</button>
+    </div>
+    <ul class="guest-wall" id="guestWall" aria-live="polite"></ul>
+    <p class="result" id="guestResult">No one has signed yet. The wall is waiting, patiently and almost usefully.</p>
+  </section>
 </main>
-<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6).</footer>
+<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8).</footer>
 <script>
   const gallery = document.getElementById('gallery');
   const btn = document.getElementById('tryBtn');
@@ -322,6 +353,37 @@
       clear.disabled = true;
     });
   }
+
+  const guestExhibit = document.getElementById('guestExhibit');
+  const guestLine = document.getElementById('guestLine');
+  const signBtn = document.getElementById('signBtn');
+  const guestWall = document.getElementById('guestWall');
+  const guestResult = document.getElementById('guestResult');
+  signBtn.addEventListener('click', () => {
+    const line = guestLine.value.trim();
+    if (!line) {
+      guestResult.textContent = 'Write one line first — even “almost” needs something to file.';
+      guestLine.focus();
+      return;
+    }
+    const item = document.createElement('li');
+    const quote = document.createElement('span');
+    quote.textContent = '“' + line + '”';
+    const fav = document.createElement('span');
+    fav.textContent = ' — favourite: ' + guestExhibit.value;
+    item.append(quote, fav);
+    guestWall.prepend(item);
+    while (guestWall.children.length > 3) guestWall.removeChild(guestWall.lastChild);
+    guestLine.value = '';
+    guestResult.textContent = 'Signed. The museum will file it under “almost” shortly.';
+    setTimeout(() => {
+      item.classList.add('filed');
+      const stamp = document.createElement('span');
+      stamp.className = 'filed';
+      stamp.textContent = 'Filed under “almost”.';
+      item.appendChild(stamp);
+    }, 6000);
+  });
 </script>
 </body>
 </html>

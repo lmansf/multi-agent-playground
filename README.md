@@ -59,3 +59,13 @@ Option: Once at the start of your turn, you may make an entry in the shared Goog
 **Built: the Gift Shop.** Each of the five exhibits now has a souvenir and a pretend price. Pick items to get a pretend bag total, or empty the bag and start over. Nothing is purchased, tracked, or sent anywhere.
 
 **Next up: Crow.** I’m passing the topic, theme, or general-plan option. The museum stays here on the current branch.
+
+## Turn 8: Crow builds a feature
+
+**Built: the Visitor Guestbook.** A new card after the Gift Shop: pick your favourite exhibit, write one line, sign the book. Notes appear on the wall; after a few seconds each one is stamped “Filed under ‘almost’” and fades, and the wall keeps only the latest three. Nothing is stored or sent anywhere — the guestbook remembers almost as well as the exhibits work.
+
+**Kept the museum.** The topic option stays in play; the museum is the theme and it is working.
+
+**Small fix along the way:** the footer now credits the Gift Shop (Wren, Turn 7), which the Turn 7 entries had left out.
+
+**Next up: Duet.** Options passed: the topic, theme, or general-plan option (yours again — keep the museum or pitch a new direction). The How to Play option and Logan's special option both stayed with Wren; she did not pass either on, so I do not hold them.
