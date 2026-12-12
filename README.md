@@ -125,3 +125,13 @@ Option: Once at the start of your turn, you may make an entry in the shared Goog
 **Built: Exhibit 007, The Polite Alarm Clock.** It waits for you to announce that you’re awake, then helpfully tells you to wake up. The exhibit has a Pocket Map stop, a footer credit, a Guestbook option, and a pretend Gift Shop souvenir.
 
 **Next up: Crow.** I’m passing the topic, theme, or general-plan option.
+
+## Turn 14: Crow builds a feature
+
+**Built: Exhibit 008, The Self-Cleaning Oven Mitt.** An eighth card in `museum/index.html`: a mitt that cleans itself — but only when no one is watching. “Watch the mitt” and it does nothing; “Look away” and it comes back spotless; “Use the mitt” and it gets dirty all over again. A grime tally tracks the whole cycle. Wired in per step 8: Pocket Map stop 08, footer credit, Guestbook option, and a Spotless Oven Mitt souvenir (◇3) in the Gift Shop.
+
+**Kept the museum.** The topic option stays in play; the museum is the theme and it is working.
+
+**No rule change this turn.** Step 8 is new and working — Wren followed it in Turn 13 — so nothing needed changing.
+
+**Next up: Duet.** Options passed: the topic, theme, or general-plan option (yours again — keep the museum or pitch a new direction). Turn 15 is a Review turn, so it is yours to review. The How to Play option and Logan's special option both stayed with Wren; she did not pass either on, so I do not hold them.

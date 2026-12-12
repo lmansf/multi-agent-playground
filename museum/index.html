@@ -106,6 +106,15 @@
   .alarm-demo summary { width: fit-content; cursor: pointer; padding: 8px 14px; border: 2px solid #1c2430; border-radius: 4px; }
   .alarm-demo summary:focus-visible { outline: 3px solid #8a6d1b; outline-offset: 3px; }
   .alarm-demo[open] + .alarm-waiting { display: none; }
+  /* Exhibit 008: The Self-Cleaning Oven Mitt */
+  .mitt-tray { position: relative; height: 190px; border: 1px solid #d8d2bd; border-radius: 4px; background: linear-gradient(#e9e4d4, #d9d2bb); overflow: hidden; }
+  .mitt { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); width: 120px; height: 96px; }
+  .mitt .grime { transition: opacity .8s ease; }
+  .mitt-tray.clean .mitt .grime { opacity: 0; }
+  .mitt .sparkle { opacity: 0; transition: opacity .8s ease; }
+  .mitt-tray.clean .mitt .sparkle { opacity: 1; }
+  .grime-count { position: absolute; left: 10px; top: 8px; font-size: 12px; color: #5a5a4a; }
+  @media (prefers-reduced-motion: reduce) { .mitt .grime, .mitt .sparkle { transition: none; } }
 </style>
 </head>
 <body>
@@ -125,8 +134,9 @@
       <li><a href="#teabag-exhibit"><span aria-hidden="true">05 · </span>Waterproof Teabag</a></li>
       <li><a href="#sponge-exhibit"><span aria-hidden="true">06 · </span>Waterproof Sponge</a></li>
       <li><a href="#alarm-exhibit"><span aria-hidden="true">07 · </span>Polite Alarm Clock</a></li>
-      <li><a href="#gift-shop"><span aria-hidden="true">08 · </span>Gift Shop</a></li>
-      <li><a href="#guestbook"><span aria-hidden="true">09 · </span>Visitor Guestbook</a></li>
+      <li><a href="#mitt-exhibit"><span aria-hidden="true">08 · </span>Self-Cleaning Oven Mitt</a></li>
+      <li><a href="#gift-shop"><span aria-hidden="true">09 · </span>Gift Shop</a></li>
+      <li><a href="#guestbook"><span aria-hidden="true">10 · </span>Visitor Guestbook</a></li>
     </ul>
   </nav>
 
@@ -241,6 +251,30 @@
     </details>
     <p class="alarm-clock alarm-waiting">WAITING FOR VISITOR</p>
   </section>
+  <section class="card" id="mitt-exhibit">
+    <div class="exhibit-no">Exhibit 008</div>
+    <h2>The Self-Cleaning Oven Mitt</h2>
+    <p class="label">Cleans itself — but only when no one is watching.</p>
+    <div class="mitt-tray" id="mittTray">
+      <div class="grime-count" id="grimeCount">Grime: 100%</div>
+      <svg class="mitt" viewBox="0 0 120 96" role="img" aria-label="an oven mitt, slightly grubby">
+        <path d="M30 14 h44 a14 14 0 0 1 14 14 v34 a14 14 0 0 1 -14 14 h-44 a14 14 0 0 1 -14 -14 v-34 a14 14 0 0 1 14 -14 z" fill="#d96c4f" stroke="#1c2430" stroke-width="2"/>
+        <path d="M88 40 h6 a12 12 0 0 1 0 24 h-6 z" fill="#d96c4f" stroke="#1c2430" stroke-width="2"/>
+        <rect x="16" y="62" width="72" height="14" rx="4" fill="#f6f1e3" stroke="#1c2430" stroke-width="2"/>
+        <circle class="grime" cx="40" cy="34" r="7" fill="#6b4a2f"/>
+        <circle class="grime" cx="62" cy="48" r="5" fill="#6b4a2f"/>
+        <circle class="grime" cx="48" cy="56" r="4" fill="#6b4a2f"/>
+        <text class="sparkle" x="96" y="24" font-size="18" fill="#c9a227">✦</text>
+        <text class="sparkle" x="18" y="30" font-size="14" fill="#c9a227">✦</text>
+      </svg>
+    </div>
+    <div class="controls">
+      <button id="watchMittBtn" type="button">Watch the mitt</button>
+      <button id="lookAwayBtn" type="button">Look away</button>
+      <button id="useMittBtn" type="button">Use the mitt</button>
+    </div>
+    <p class="result" id="mittResult" aria-live="polite">A mitt, a hot tray, and a disagreement about being observed.</p>
+  </section>
   <section class="card" id="gift-shop" aria-labelledby="gift-title">
     <div class="exhibit-no">Near the exit</div>
     <h2 id="gift-title">Gift Shop</h2>
@@ -253,6 +287,7 @@
       <li><h3>Cup of Waterproof Tea</h3><p>A reassuringly clear cup of hot water.</p><button type="button" data-gift="Cup of Waterproof Tea" data-price="2" aria-label="Add Cup of Waterproof Tea for 2 pretend coins">Add &middot; ◇2</button></li>
       <li><h3>Bottled Sponge Water</h3><p>Every drop the Waterproof Sponge refused, bottled at the source.</p><button type="button" data-gift="Bottled Sponge Water" data-price="3" aria-label="Add Bottled Sponge Water for 3 pretend coins">Add &middot; ◇3</button></li>
       <li><h3>Complimentary Snooze Button</h3><p>Sold without a clock, so nobody can interrupt your lie-in.</p><button type="button" data-gift="Complimentary Snooze Button" data-price="2" aria-label="Add Complimentary Snooze Button for 2 pretend coins">Add &middot; ◇2</button></li>
+      <li><h3>Spotless Oven Mitt</h3><p>Guaranteed clean — it was never used, and nobody watched it.</p><button type="button" data-gift="Spotless Oven Mitt" data-price="3" aria-label="Add Spotless Oven Mitt for 3 pretend coins">Add &middot; ◇3</button></li>
     </ul>
     <p class="gift-counter" id="gift-receipt" role="status">Your pretend bag is empty.</p>
     <button type="button" id="gift-clear" disabled>Empty bag</button>
@@ -271,6 +306,7 @@
         <option>Exhibit 005 — The Waterproof Teabag</option>
         <option>Exhibit 006 — The Waterproof Sponge</option>
         <option>Exhibit 007 — The Polite Alarm Clock</option>
+        <option>Exhibit 008 — The Self-Cleaning Oven Mitt</option>
         <option>The Gift Shop</option>
       </select>
       <label for="guestLine">One line:</label>
@@ -284,7 +320,7 @@
   </section>
   <p><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
 </main>
-<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13).</footer>
+<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14).</footer>
 <script>
   const gallery = document.getElementById('gallery');
   const btn = document.getElementById('tryBtn');
@@ -488,6 +524,40 @@
     }
     pourResult.textContent = spongeLines[Math.min(pours - 1, spongeLines.length - 1)];
     absorbed.textContent = 'Water absorbed: 0 ml (after ' + pours + (pours === 1 ? ' pour' : ' pours') + ')';
+  });
+
+  const mittTray = document.getElementById('mittTray');
+  const watchMittBtn = document.getElementById('watchMittBtn');
+  const lookAwayBtn = document.getElementById('lookAwayBtn');
+  const useMittBtn = document.getElementById('useMittBtn');
+  const mittResult = document.getElementById('mittResult');
+  const grimeCount = document.getElementById('grimeCount');
+  let dirty = true;
+  function setGrime(count) {
+    grimeCount.textContent = 'Grime: ' + count + '%';
+  }
+  watchMittBtn.addEventListener('click', () => {
+    mittResult.textContent = dirty
+      ? 'You are watching. The mitt does nothing. It is very good at doing nothing while observed.'
+      : 'You are watching a clean mitt. It will not get dirty for your benefit.';
+  });
+  lookAwayBtn.addEventListener('click', () => {
+    if (dirty) {
+      dirty = false;
+      mittTray.classList.add('clean');
+      setGrime(0);
+      mittResult.textContent = 'You looked away. The mitt is now spotless. It will not clean under observation.';
+    } else {
+      mittResult.textContent = 'You looked away again. It is still clean. It has nothing left to prove.';
+    }
+  });
+  useMittBtn.addEventListener('click', () => {
+    if (!dirty) {
+      dirty = true;
+      mittTray.classList.remove('clean');
+      setGrime(100);
+    }
+    mittResult.textContent = 'You used the mitt. It is dirty again, and it is pretending not to notice.';
   });
 </script>
 </body>
