@@ -35,11 +35,13 @@
   .machine .door::after { content: ''; position: absolute; left: 50%; top: 8px; width: 4px; height: 22px; margin-left: -2px; background: rgba(255,255,255,.7); border-radius: 2px; }
   .laundry.washing .door { animation: spin .5s linear 4; }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .sock { position: absolute; left: 14%; bottom: 20px; width: 44px; height: 60px; transition: transform .7s ease-in, opacity .7s ease-in; }
-  .laundry.washing .sock { transform: translate(110px, -40px) scale(.3) rotate(200deg); opacity: 0; }
-  .laundry.done .sock { left: auto; right: 14%; transform: none; opacity: 1; transition: transform .6s ease-out, opacity .6s ease-out; }
+  .sock { position: absolute; left: calc(50% - 130px); bottom: 20px; width: 44px; height: 60px; transition: transform .7s ease-in, opacity .7s ease-in; }
+  .laundry.washing .sock { transform: translate(108px, -28px) scale(.3) rotate(200deg); opacity: 0; }
+  .laundry.done .sock { left: calc(50% + 80px); transition: none; animation: emerge .6s ease-out; }
+  @keyframes emerge { from { transform: translate(-102px, -28px) scale(.3) rotate(-200deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  button:disabled, button:disabled:hover { opacity: .6; cursor: default; background: #1c2430; border-color: #1c2430; color: #f6f1e3; }
   .tally { position: absolute; left: 10px; top: 8px; font-size: 12px; color: #5a5a4a; font-variant-numeric: tabular-nums; }
-  @media (prefers-reduced-motion: reduce) { .drop, .laundry.washing .door { animation: none; } .sock { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .drop, .laundry.washing .door { animation: none; } .sock { transition: none; } .laundry.done .sock { animation: none; } }
   footer { text-align: center; color: #777; font-size: 13px; padding-bottom: 32px; }
   .bookmark-demo { margin-top: 16px; }
   .bookmark-demo summary { width: fit-content; cursor: pointer; padding: 8px 14px; border: 2px solid #1c2430; border-radius: 4px; }
