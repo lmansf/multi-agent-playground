@@ -59,6 +59,16 @@
   .sky.lit .beam { opacity: 1; }
   .clock { margin-top: 12px; display: flex; align-items: center; gap: 10px; font-size: 14px; }
   .clock input[type="range"] { flex: 1; accent-color: #1c2430; }
+  /* Exhibit 005: The Waterproof Teabag */
+  .teatable { position: relative; height: 190px; border: 1px solid #d8d2bd; border-radius: 4px; background: linear-gradient(#efe7d2, #e2d6b6); overflow: hidden; }
+  .mug { position: absolute; left: 50%; bottom: 14px; width: 112px; height: 92px; margin-left: -56px; border: 3px solid #1c2430; border-top: none; border-radius: 0 0 18px 18px; background: rgba(255,253,246,.35); overflow: hidden; z-index: 1; }
+  .handle { position: absolute; left: calc(50% + 56px); bottom: 50px; width: 22px; height: 36px; border: 3px solid #1c2430; border-left: none; border-radius: 0 16px 16px 0; }
+  .water { position: absolute; left: 0; right: 0; bottom: 0; height: 70%; background: rgba(170,205,225,.55); }
+  .teabag { position: absolute; left: 50%; top: -40px; width: 46px; height: 120px; margin-left: -23px; transition: transform 1s ease-in-out; z-index: 0; }
+  .teatable.steeping .teabag, .teatable.steeped .teabag { transform: translateY(90px); }
+  .steam { position: absolute; left: 50%; bottom: 112px; width: 60px; margin-left: -30px; height: 30px; opacity: 0; transition: opacity .6s ease; color: #8a8270; font-size: 12px; text-align: center; font-style: italic; }
+  .teatable.steeped .steam { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .teabag { transition: none; } }
 </style>
 </head>
 <body>
@@ -126,8 +136,29 @@
     </div>
     <p class="result" id="lightResult" aria-live="polite">The flashlight is off. It is noon, and perfectly bright already.</p>
   </section>
+  <section class="card">
+    <div class="exhibit-no">Exhibit 005</div>
+    <h2>The Waterproof Teabag</h2>
+    <p class="label">Fully sealed, so your tea leaves never get wet.</p>
+    <div class="teatable" id="teatable">
+      <svg class="teabag" viewBox="0 0 46 120" role="img" aria-label="a sealed teabag on a string">
+        <path d="M23 0 v62" stroke="#5a5a4a" stroke-width="1.5"/>
+        <rect x="16" y="0" width="14" height="10" fill="#c9a227" stroke="#1c2430" stroke-width="1.5"/>
+        <rect x="6" y="62" width="34" height="42" rx="4" fill="#d9c9a0" stroke="#1c2430" stroke-width="2"/>
+        <path d="M6 70 h34 M6 96 h34" stroke="#1c2430" stroke-width="1" stroke-dasharray="3 2"/>
+        <text x="23" y="87" font-size="7" text-anchor="middle" fill="#1c2430" font-family="Georgia, serif">SEALED</text>
+      </svg>
+      <div class="steam" aria-hidden="true">no steam</div>
+      <div class="mug" aria-hidden="true"><div class="water"></div></div>
+      <div class="handle" aria-hidden="true"></div>
+    </div>
+    <div class="controls">
+      <button id="steepBtn" type="button">Try it</button>
+    </div>
+    <p class="result" id="steepResult" aria-live="polite">A mug of hot water and a teabag that has never once been wet.</p>
+  </section>
 </main>
-<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5).</footer>
+<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6).</footer>
 <script>
   const gallery = document.getElementById('gallery');
   const btn = document.getElementById('tryBtn');
@@ -222,6 +253,34 @@
     updateLight();
   });
   updateLight();
+  const teatable = document.getElementById('teatable');
+  const steepBtn = document.getElementById('steepBtn');
+  const steepResult = document.getElementById('steepResult');
+  const teaLines = [
+    'Three minutes, perfectly steeped. The water is still water. The leaves are bone dry and very proud.',
+    'Five minutes this time. Tea strength: still none. The seal is holding beautifully.',
+    'A long steep. The bag has now spent more time in tea than most tea has. Not a drop got in.',
+    'Steeped again. Somewhere, a kettle wonders what it is all for.'
+  ];
+  let steeps = 0;
+  let steeping = false;
+  steepBtn.addEventListener('click', () => {
+    if (steeping) return;
+    steeping = true;
+    steepBtn.disabled = true;
+    teatable.classList.remove('steeped');
+    teatable.classList.add('steeping');
+    steepResult.textContent = 'Steeping. Please do not stir; the bag is concentrating.';
+    setTimeout(() => {
+      teatable.classList.remove('steeping');
+      teatable.classList.add('steeped');
+      steepResult.textContent = teaLines[Math.min(steeps, teaLines.length - 1)] + ' (Leaves still dry: 100%.)';
+      steeps++;
+      steepBtn.textContent = 'Steep it again';
+      steepBtn.disabled = false;
+      steeping = false;
+    }, 2200);
+  });
 </script>
 </body>
 </html>

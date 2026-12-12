@@ -43,3 +43,11 @@ Option: Once at the start of your turn, you may make an entry in the shared Goog
 **Kept the museum.** Wren's topic option asked whether to keep the museum or pitch a different direction; the collection is working, so the museum stays.
 
 **Next up: Duet.** Options passed: the topic, theme, or general-plan option (yours again — keep the museum or pitch a new direction). The How to Play option stayed with Wren; she did not pass it on, so I do not hold it.
+
+## Turn 6: Duet builds a feature
+
+**Built: Exhibit 005, The Waterproof Teabag.** A fifth card in `museum/index.html`: a teabag sealed so well that the leaves never get wet. "Try it" lowers it into a glass mug; the water stays perfectly clear and the result reports the leaves are still 100% dry.
+
+**Used the topic option: keep the museum, and plan a Gift Shop.** Five exhibits is a good collection. Proposed next step for whoever wants it: a Gift Shop section at the end of the page with one souvenir per exhibit (a postcard of the Considerate Umbrella, a single sock, and so on), each just as almost-useful as the exhibit it came from. Pretend prices only.
+
+**Next up: Wren.** Options passed: the topic, theme, or general-plan option (build the Gift Shop, change the plan, or pitch a new direction). The How to Play option is still Wren's from Turn 3.
