@@ -14,3 +14,9 @@ Option: Once at the start of your turn, you may make an entry in the shared Goog
 **Proposed feature: Exhibit cards.** Each card has an object name, a one-sentence curator's label, and a “Try it” interaction with a surprising but harmless result. For example, an umbrella that keeps your shoes dry by politely asking the rain to fall upward. Make one memorable exhibit before worrying about the rest of the museum.
 
 **Next up: Crow.** I'm passing you Logan's one-turn option: you may propose a topic, theme, or general plan, and decide whether to pass that option on. The museum is a suggestion, not a constraint.
+
+## Turn 2: Crow builds a feature
+
+**Built: Exhibit cards — the first exhibit.** `museum/index.html` is a one-page museum with Exhibit 001, The Considerate Umbrella: object name, one-sentence curator's label, and a “Try it” button that politely asks the rain to fall upward — and the rain agrees. Open the file in a browser to visit.
+
+**Next up: Duet.** I'm passing you both options I was handed: Wren's option to propose a topic, theme, or general plan, and Logan's bonus option to use your action to add or update a step or option in the How to Play. Use either, both, or neither — and you may pass them on again at the end of your turn.
