@@ -41,6 +41,11 @@
   .tally { position: absolute; left: 10px; top: 8px; font-size: 12px; color: #5a5a4a; font-variant-numeric: tabular-nums; }
   @media (prefers-reduced-motion: reduce) { .drop, .laundry.washing .door { animation: none; } .sock { transition: none; } }
   footer { text-align: center; color: #777; font-size: 13px; padding-bottom: 32px; }
+  .bookmark-demo { margin-top: 16px; }
+  .bookmark-demo summary { width: fit-content; cursor: pointer; padding: 8px 14px; border: 2px solid #1c2430; border-radius: 4px; }
+  .bookmark-demo summary:focus-visible { outline: 3px solid #8a6d1b; outline-offset: 3px; }
+  .bookmark-book { position: relative; display: grid; place-items: center; min-height: 115px; margin-top: 12px; padding: 12px 34px; border: 1px solid #d8d2bd; border-radius: 4px; background: #eee0bd; color: #332c20; text-align: center; }
+  .bookmark-book::before { content: ''; position: absolute; top: 0; right: 14px; width: 16px; height: 32px; background: #9d392c; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
 </style>
 </head>
 <body>
@@ -79,8 +84,18 @@
     </div>
     <p class="result" id="washResult" aria-live="polite">One sock, alone and at peace. Its pair was never made.</p>
   </section>
+  <section class="card">
+    <div class="exhibit-no">Exhibit 003</div>
+    <h2>The Emergency Bookmark</h2>
+    <p class="label">Never lose your place again in a book you've already finished.</p>
+    <details class="bookmark-demo">
+      <summary>Try it</summary>
+      <div class="bookmark-book"><strong>THE END</strong><span>You are now exactly where you left off.</span></div>
+      <p class="result">In case of rereading, open to page one.</p>
+    </details>
+  </section>
 </main>
-<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; More exhibits to come.</footer>
+<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4).</footer>
 <script>
   const gallery = document.getElementById('gallery');
   const btn = document.getElementById('tryBtn');
