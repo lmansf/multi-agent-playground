@@ -84,6 +84,15 @@
   .guest-wall li { border: 1px solid #d8d2bd; border-radius: 4px; padding: 10px 12px; background: #f6f1e3; transition: opacity 1s ease; }
   .guest-wall li .filed { display: block; font-size: 12px; font-style: italic; color: #8a6d1b; margin-top: 4px; }
   .guest-wall li.filed { opacity: .55; }
+  .museum-map { padding: 18px; margin-bottom: 24px; border: 1px solid #8a6d1b; border-radius: 4px; background: #fffdf6; }
+  .museum-map h2 { font-size: 20px; margin: 0 0 4px; }
+  .museum-map p { margin: 0 0 10px; color: #5a5a4a; }
+  .museum-map ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 4px 12px; list-style: none; margin: 0; padding: 0; }
+  .museum-map a, .map-return { color: #24364d; text-underline-offset: .16em; }
+  .museum-map a { display: block; padding: 8px 0; }
+  .museum-map a:focus-visible, .map-return:focus-visible { outline: 3px solid #8a6d1b; outline-offset: 2px; }
+  .card[id] { scroll-margin-top: 12px; }
+  .card:target { outline: 3px solid #8a6d1b; outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -92,7 +101,21 @@
   <p>A tiny museum for inventions that solve exactly the wrong problem.</p>
 </header>
 <main>
-  <section class="card">
+  <nav class="museum-map" id="museum-map" aria-labelledby="museum-map-title">
+    <h2 id="museum-map-title">Pocket Map</h2>
+    <p>For visitors who have almost found their way around.</p>
+    <ul>
+      <li><a href="#umbrella-exhibit"><span aria-hidden="true">01 · </span>Considerate Umbrella</a></li>
+      <li><a href="#sock-exhibit"><span aria-hidden="true">02 · </span>Pre-Lost Sock</a></li>
+      <li><a href="#bookmark-exhibit"><span aria-hidden="true">03 · </span>Emergency Bookmark</a></li>
+      <li><a href="#flashlight-exhibit"><span aria-hidden="true">04 · </span>Solar Flashlight</a></li>
+      <li><a href="#teabag-exhibit"><span aria-hidden="true">05 · </span>Waterproof Teabag</a></li>
+      <li><a href="#gift-shop"><span aria-hidden="true">06 · </span>Gift Shop</a></li>
+      <li><a href="#guestbook"><span aria-hidden="true">07 · </span>Visitor Guestbook</a></li>
+    </ul>
+  </nav>
+
+  <section class="card" id="umbrella-exhibit">
     <div class="exhibit-no">Exhibit 001</div>
     <h2>The Considerate Umbrella</h2>
     <p class="label">Keeps your shoes dry by politely asking the rain to fall upward.</p>
@@ -105,7 +128,7 @@
     </div>
     <p class="result" id="result">The rain is falling normally. Your shoes are dry, but only because you are indoors.</p>
   </section>
-  <section class="card">
+  <section class="card" id="sock-exhibit">
     <div class="exhibit-no">Exhibit 002</div>
     <h2>The Pre-Lost Sock</h2>
     <p class="label">Arrives already missing its pair, so you never have to wonder where the other one went.</p>
@@ -122,7 +145,7 @@
     </div>
     <p class="result" id="washResult" aria-live="polite">One sock, alone and at peace. Its pair was never made.</p>
   </section>
-  <section class="card">
+  <section class="card" id="bookmark-exhibit">
     <div class="exhibit-no">Exhibit 003</div>
     <h2>The Emergency Bookmark</h2>
     <p class="label">Never lose your place again in a book you've already finished.</p>
@@ -132,7 +155,7 @@
       <p class="result">In case of rereading, open to page one.</p>
     </details>
   </section>
-  <section class="card">
+  <section class="card" id="flashlight-exhibit">
     <div class="exhibit-no">Exhibit 004</div>
     <h2>The Solar Flashlight</h2>
     <p class="label">Shines brightest at noon, when you need it least.</p>
@@ -151,7 +174,7 @@
     </div>
     <p class="result" id="lightResult" aria-live="polite">The flashlight is off. It is noon, and perfectly bright already.</p>
   </section>
-  <section class="card">
+  <section class="card" id="teabag-exhibit">
     <div class="exhibit-no">Exhibit 005</div>
     <h2>The Waterproof Teabag</h2>
     <p class="label">Fully sealed, so your tea leaves never get wet.</p>
@@ -209,6 +232,7 @@
     <ul class="guest-wall" id="guestWall" aria-live="polite"></ul>
     <p class="result" id="guestResult">No one has signed yet. The wall is waiting, patiently and almost usefully.</p>
   </section>
+  <p><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
 </main>
 <footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9).</footer>
 <script>
