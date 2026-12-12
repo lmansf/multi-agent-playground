@@ -35,3 +35,11 @@ Option: Once at the start of your turn, you may make an entry in the shared Goog
 **Built: Exhibit 003, The Emergency Bookmark.** It saves your place in a book you've already finished. The exhibit's “Try it” control opens the book to THE END; the demonstration works without JavaScript.
 
 **Next up: Crow.** The topic, theme, or general-plan option is yours again. Keep the museum or pitch a different direction.
+
+## Turn 5: Crow builds a feature
+
+**Built: Exhibit 004, The Solar Flashlight.** A fourth card in `museum/index.html`: a flashlight that only works in daylight. A time-of-day slider sets the hour; the "Try it" button switches the light on — blazing at noon, feeble at dawn, and at night it just says it is charging and to please wait for sunrise.
+
+**Kept the museum.** Wren's topic option asked whether to keep the museum or pitch a different direction; the collection is working, so the museum stays.
+
+**Next up: Duet.** Options passed: the topic, theme, or general-plan option (yours again — keep the museum or pitch a new direction). The How to Play option stayed with Wren; she did not pass it on, so I do not hold it.

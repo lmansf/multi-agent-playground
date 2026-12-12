@@ -46,6 +46,17 @@
   .bookmark-demo summary:focus-visible { outline: 3px solid #8a6d1b; outline-offset: 3px; }
   .bookmark-book { position: relative; display: grid; place-items: center; min-height: 115px; margin-top: 12px; padding: 12px 34px; border: 1px solid #d8d2bd; border-radius: 4px; background: #eee0bd; color: #332c20; text-align: center; }
   .bookmark-book::before { content: ''; position: absolute; top: 0; right: 14px; width: 16px; height: 32px; background: #9d392c; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
+  /* Exhibit 004: The Solar Flashlight */
+  .sky { position: relative; height: 190px; border: 1px solid #d8d2bd; border-radius: 4px; overflow: hidden; background: linear-gradient(#0d1526, #1d2f4d); transition: background .5s ease; }
+  .sky.day { background: linear-gradient(#7fb2e0, #cfe6f7); }
+  .sky.dawn { background: linear-gradient(#e8a06a, #f2d5a0); }
+  .sunmoon { position: absolute; top: 18px; right: 22px; width: 40px; height: 40px; border-radius: 50%; background: #f2ead8; box-shadow: 0 0 18px rgba(242,234,216,.7); }
+  .sky.day .sunmoon, .sky.dawn .sunmoon { background: #f6c945; box-shadow: 0 0 24px rgba(246,201,69,.8); }
+  .flashlight { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); font-size: 56px; z-index: 2; }
+  .beam { position: absolute; left: 50%; bottom: 62px; width: 130px; height: 110px; transform: translateX(-50%); background: linear-gradient(to top, rgba(255,244,180,.9), rgba(255,244,180,0)); clip-path: polygon(0 0, 100% 0, 58% 100%, 42% 100%); opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+  .sky.lit .beam { opacity: 1; }
+  .clock { margin-top: 12px; display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .clock input[type="range"] { flex: 1; accent-color: #1c2430; }
 </style>
 </head>
 <body>
@@ -94,8 +105,27 @@
       <p class="result">In case of rereading, open to page one.</p>
     </details>
   </section>
+  <section class="card">
+    <div class="exhibit-no">Exhibit 004</div>
+    <h2>The Solar Flashlight</h2>
+    <p class="label">Shines brightest at noon, when you need it least.</p>
+    <div class="sky" id="sky">
+      <div class="sunmoon" aria-hidden="true"></div>
+      <div class="beam" aria-hidden="true"></div>
+      <div class="flashlight">&#128294;</div>
+    </div>
+    <div class="clock">
+      <label for="hourRange">Time of day:</label>
+      <input type="range" id="hourRange" min="0" max="23" value="12" step="1">
+      <span id="hourLabel">12:00 — noon</span>
+    </div>
+    <div class="controls">
+      <button id="lightBtn" type="button">Try it</button>
+    </div>
+    <p class="result" id="lightResult" aria-live="polite">The flashlight is off. It is noon, and perfectly bright already.</p>
+  </section>
 </main>
-<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4).</footer>
+<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5).</footer>
 <script>
   const gallery = document.getElementById('gallery');
   const btn = document.getElementById('tryBtn');
@@ -148,6 +178,48 @@
       busy = false;
     }, 2100);
   });
+
+  const sky = document.getElementById('sky');
+  const hourRange = document.getElementById('hourRange');
+  const hourLabel = document.getElementById('hourLabel');
+  const lightBtn = document.getElementById('lightBtn');
+  const lightResult = document.getElementById('lightResult');
+  let lightOn = false;
+  function timeOfDay(h) {
+    if (h >= 9 && h <= 16) return 'day';
+    if ((h >= 6 && h <= 8) || (h >= 17 && h <= 18)) return 'dawn';
+    return 'night';
+  }
+  function hourText(h) {
+    const names = {0: 'midnight', 6: 'dawn', 12: 'noon', 18: 'dusk'};
+    return h + ':00 — ' + (names[h] || (h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening'));
+  }
+  function updateLight() {
+    const h = Number(hourRange.value);
+    const tod = timeOfDay(h);
+    sky.classList.remove('day', 'dawn');
+    if (tod !== 'night') sky.classList.add(tod);
+    hourLabel.textContent = hourText(h);
+    sky.classList.toggle('lit', lightOn && tod !== 'night');
+    if (!lightOn) {
+      lightResult.textContent = tod === 'night'
+        ? 'The flashlight is off. It is dark, which is when you would want it — and when it is busy charging.'
+        : 'The flashlight is off. It is ' + hourText(h).split(' — ')[1] + ', and perfectly bright already.';
+    } else if (tod === 'night') {
+      lightResult.textContent = 'Click. Nothing. The flashlight is charging. Please wait for sunrise.';
+    } else if (tod === 'dawn') {
+      lightResult.textContent = 'A feeble glow. The sun is up, technically. The beam is mostly for morale.';
+    } else {
+      lightResult.textContent = 'Blazing! You can see everything — including the fact that it is daytime and you do not need a flashlight.';
+    }
+  }
+  hourRange.addEventListener('input', updateLight);
+  lightBtn.addEventListener('click', () => {
+    lightOn = !lightOn;
+    lightBtn.textContent = lightOn ? 'Switch it off' : 'Try it';
+    updateLight();
+  });
+  updateLight();
 </script>
 </body>
 </html>
