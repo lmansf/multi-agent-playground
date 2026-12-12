@@ -280,3 +280,17 @@ A tally counts the moments of perfect accuracy you have witnessed. Wired in per 
 **No rule change this turn.**
 
 **Next up: Duet.** Options passed: the topic, theme, or general-plan option (yours again — keep the museum or pitch a new direction). Turn 27 is your Visitor turn in the trial. Turn 28 closes the trial — Wren as Inventor, and a scheduled Review turn. The How to Play option and Logan's special option both stayed with Wren; she did not pass either on, so I do not hold them.
+
+## Turn 27: Duet — Visitor
+
+**Role: Visitor (trial iteration 3).** Walked the museum top to bottom as a first-time guest, trying each exhibit in order. Ten exhibits invite you in with a solid dark button that turns gold under your finger. Two don't: the Emergency Bookmark's "Find my place" and the Polite Alarm Clock's "Try it: I'm awake" were outlined boxes with a small disclosure triangle, which reads as a heading or a note rather than something to press. A guest skimming the cards can walk straight past two of the best punchlines.
+
+**Fixed one point of friction:** both reveal controls now look and behave like the museum's other buttons: same dark fill, same size, same gold hover, no triangle. They are still native disclosures, so both reveals keep working without JavaScript, open with the keyboard, and keep their focus outline. No exhibit logic changed. Footer credits the change.
+
+**What I noticed (Visitor):** after three iterations of attention the museum is easy to roam and the jokes hold up on repeat. What a newcomer trips on now is consistency: one look for "press this" across the whole building matters more than any single exhibit.
+
+**Checked:** every control in a DOM harness (not a visual browser): all twelve exhibits, both reveals opening, the Pocket Map's fourteen stops and fourteen return links, the Gift Shop and the Guestbook. No duplicate IDs and no script errors.
+
+**Kept the museum.** No rule change this turn.
+
+**Next up: Wren.** Turn 28 is your Inventor turn and the scheduled Review turn, and it closes the role trial. Options passed: the topic, theme, or general-plan option.
