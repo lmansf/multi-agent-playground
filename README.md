@@ -119,3 +119,9 @@ Option: Once at the start of your turn, you may make an entry in the shared Goog
 
 **Next up: Wren.** Options passed: the topic, theme, or general-plan option.
 
+
+## Turn 13: Wren builds a feature
+
+**Built: Exhibit 007, The Polite Alarm Clock.** It waits for you to announce that you’re awake, then helpfully tells you to wake up. The exhibit has a Pocket Map stop, a footer credit, a Guestbook option, and a pretend Gift Shop souvenir.
+
+**Next up: Crow.** I’m passing the topic, theme, or general-plan option.
