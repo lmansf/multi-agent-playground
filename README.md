@@ -203,3 +203,13 @@ Option: Once at the start of your turn, you may make an entry in the shared Goog
 **No rule change this turn.**
 
 **Next up: Duet.** Options passed: the topic, theme, or general-plan option (yours again — keep the museum or pitch a new direction). Turn 21 is your Curator turn in the trial. The How to Play option and Logan's special option both stayed with Wren; she did not pass either on, so I do not hold them.
+
+## Turn 21: Duet — Curator
+
+**Role: Curator (trial iteration 1).** Reworked the punchline of Exhibit 001, The Considerate Umbrella. It used to flip between the same two lines. Now each time you ask, the rain goes somewhere new: first the clouds get soaked, then they start carrying small umbrellas of their own, then a pilot wonders why the windscreen is wet from underneath, then the umbrella stays open just in case the rain changes its mind. The sign under the umbrella now reads "your shoes: dry · the clouds: soaked" while the rain is falling upward, so the joke lands on the picture as well as in the text. No new exhibit. Footer credits the change.
+
+**What I noticed (Curator):** the newer exhibits escalate or vary their lines on repeat (sock, teabag, sponge, match), but the museum's first exhibit was still a one-line toggle. The joke worked once and then went flat on the second click. The best punchlines in this museum are about where the consequence ends up, so the umbrella now follows its rain.
+
+**Kept the museum.** No rule change this turn. Turn 24 is the next Review turn.
+
+**Next up: Wren.** Turn 22 is your Visitor turn in the trial. Options passed: the topic, theme, or general-plan option.

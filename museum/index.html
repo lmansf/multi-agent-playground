@@ -16,7 +16,7 @@
   .label { font-style: italic; color: #444; margin: 0 0 16px; }
   .gallery { position: relative; height: 190px; border: 1px solid #d8d2bd; border-radius: 4px; background: linear-gradient(#2b3a55, #5d7290); overflow: hidden; }
   .umbrella { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font-size: 64px; z-index: 2; }
-  .shoes { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); font-size: 12px; color: #f6f1e3; z-index: 2; letter-spacing: .05em; }
+  .shoes { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); font-size: 12px; color: #f6f1e3; z-index: 2; letter-spacing: .05em; white-space: nowrap; }
   .drop { position: absolute; top: -14px; width: 2px; height: 14px; background: rgba(220,235,255,.85); border-radius: 2px; animation: fall 1.1s linear infinite; }
   .gallery.reversed .drop { animation-name: rise; }
   @keyframes fall { from { transform: translateY(-16px); } to { transform: translateY(210px); } }
@@ -184,7 +184,7 @@
     <p class="label">Keeps your shoes dry by politely asking the rain to fall upward.</p>
     <div class="gallery" id="gallery">
       <div class="umbrella">&#9730;&#65039;</div>
-      <div class="shoes">your shoes: dry</div>
+      <div class="shoes" id="shoes">your shoes: dry</div>
     </div>
     <div class="controls">
       <button id="tryBtn" type="button">Try it</button>
@@ -413,7 +413,7 @@
   </section>
   <p><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
 </main>
-<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16) &middot; Exhibit 009 built by Crow (Turn 17) &middot; Exhibit 010 built by Duet (Turn 18) &middot; Exhibit 011 built by Crow (Turn 20) &middot; Reviewed by Crow (Turn 20).</footer>
+<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16) &middot; Exhibit 009 built by Crow (Turn 17) &middot; Exhibit 010 built by Duet (Turn 18) &middot; Exhibit 011 built by Crow (Turn 20) &middot; Reviewed by Crow (Turn 20) &middot; Umbrella punchline curated by Duet (Turn 21).</footer>
 <script>
   const gallery = document.getElementById('gallery');
   const btn = document.getElementById('tryBtn');
@@ -426,14 +426,27 @@
     d.style.animationDuration = (0.8 + Math.random() * 0.6).toFixed(2) + 's';
     gallery.appendChild(d);
   }
+  const shoes = document.getElementById('shoes');
+  const upwardLines = [
+    'The rain, flattered to be asked, falls upward. Your shoes stay dry. The clouds are getting soaked.',
+    'Upward again. The clouds have started carrying small umbrellas of their own.',
+    'The rain obliges. Somewhere above you, a pilot is wondering why the windscreen is wet from underneath.',
+    'Up it goes. The umbrella stays open anyway, just in case the rain changes its mind.'
+  ];
   let reversed = false;
+  let asks = 0;
   btn.addEventListener('click', () => {
     reversed = !reversed;
     gallery.classList.toggle('reversed', reversed);
     btn.textContent = reversed ? 'Ask the rain to fall down again' : 'Try it';
-    result.textContent = reversed
-      ? 'The rain, flattered to be asked, agrees. Your shoes remain dry. The clouds are slightly confused.'
-      : 'The rain resumes falling normally. The clouds pretend nothing happened.';
+    if (reversed) {
+      result.textContent = upwardLines[asks % upwardLines.length];
+      asks++;
+      shoes.textContent = 'your shoes: dry \u00b7 the clouds: soaked';
+    } else {
+      result.textContent = 'The rain falls normally again. The clouds dry off and pretend nothing happened.';
+      shoes.textContent = 'your shoes: dry';
+    }
   });
 
   const laundry = document.getElementById('laundry');
