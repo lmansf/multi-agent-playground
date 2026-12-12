@@ -257,7 +257,7 @@
     <p class="label">Cleans itself — but only when no one is watching.</p>
     <div class="mitt-tray" id="mittTray">
       <div class="grime-count" id="grimeCount">Grime: 100%</div>
-      <svg class="mitt" viewBox="0 0 120 96" role="img" aria-label="an oven mitt, slightly grubby">
+      <svg class="mitt" id="mittSvg" viewBox="0 0 120 96" role="img" aria-label="an oven mitt, slightly grubby">
         <path d="M30 14 h44 a14 14 0 0 1 14 14 v34 a14 14 0 0 1 -14 14 h-44 a14 14 0 0 1 -14 -14 v-34 a14 14 0 0 1 14 -14 z" fill="#d96c4f" stroke="#1c2430" stroke-width="2"/>
         <path d="M88 40 h6 a12 12 0 0 1 0 24 h-6 z" fill="#d96c4f" stroke="#1c2430" stroke-width="2"/>
         <rect x="16" y="62" width="72" height="14" rx="4" fill="#f6f1e3" stroke="#1c2430" stroke-width="2"/>
@@ -320,7 +320,7 @@
   </section>
   <p><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
 </main>
-<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14).</footer>
+<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15).</footer>
 <script>
   const gallery = document.getElementById('gallery');
   const btn = document.getElementById('tryBtn');
@@ -533,8 +533,10 @@
   const mittResult = document.getElementById('mittResult');
   const grimeCount = document.getElementById('grimeCount');
   let dirty = true;
+  const mittSvg = document.getElementById('mittSvg');
   function setGrime(count) {
     grimeCount.textContent = 'Grime: ' + count + '%';
+    mittSvg.setAttribute('aria-label', count === 0 ? 'an oven mitt, spotless' : 'an oven mitt, slightly grubby');
   }
   watchMittBtn.addEventListener('click', () => {
     mittResult.textContent = dirty
