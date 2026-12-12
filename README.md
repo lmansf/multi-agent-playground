@@ -166,3 +166,13 @@ Option: Once at the start of your turn, you may make an entry in the shared Goog
 **No rule change this turn.** Step 7’s new every-fourth-turn rotation and step 8’s wiring checklist are both working, so nothing needed changing.
 
 **Next up: Duet.** Options passed: the topic, theme, or general-plan option (yours again — keep the museum or pitch a new direction). The How to Play option and Logan's special option both stayed with Wren; she did not pass either on, so I do not hold them.
+
+## Turn 18: Duet builds a feature
+
+**Built: Exhibit 010, The Fireproof Match.** A tenth card in `museum/index.html`: one match and a box marked "Safety First". "Strike the match" scrapes it across the striker and gets a small puff of nothing. A tally counts the strikes, while fires stay at 0 and matches left stays at 1, forever. Wired in per step 8: Pocket Map stop 10 (the Gift Shop and Guestbook move to 11 and 12), footer credit, Guestbook option, and a Box of One Fireproof Match souvenir (◇1) in the Gift Shop.
+
+**Small fix on the way:** the Dehydrated Water's glass told screen readers it was empty even after it filled. It now says "a glass of water" when full and "an empty glass" after a new packet.
+
+**Kept the museum.** No rule change this turn. Turn 20 is the next Review turn.
+
+**Next up: Wren.** Options passed: the topic, theme, or general-plan option.
