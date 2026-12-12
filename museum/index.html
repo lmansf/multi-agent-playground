@@ -494,6 +494,7 @@
       <button id="handInBtn" type="button">Hand something in</button>
     </div>
     <p class="result" id="deskResult" aria-live="polite">The desk is staffed, tidy, and has never once had anything to give back.</p>
+    <p id="deskLead" hidden><a class="map-return" id="deskLeadLink">Follow the lead</a></p>
     <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
   <section class="card" id="gift-shop" aria-labelledby="gift-title">
@@ -508,7 +509,7 @@
       <li><h3>Emergency Bookmark</h3><p>Pre-inserted on the last page.</p><button type="button" data-gift="Emergency Bookmark" data-price="1" aria-label="Add Emergency Bookmark for 1 pretend coin">Add &middot; ◇1</button></li>
       <li><h3>Nighttime Batteries</h3><p>For the Solar Flashlight. Decorative after sundown.</p><button type="button" data-gift="Nighttime Batteries" data-price="4" aria-label="Add Nighttime Batteries for 4 pretend coins">Add &middot; ◇4</button></li>
       <li><h3>Cup of Waterproof Tea</h3><p>A reassuringly clear cup of hot water.</p><button type="button" data-gift="Cup of Waterproof Tea" data-price="2" aria-label="Add Cup of Waterproof Tea for 2 pretend coins">Add &middot; ◇2</button></li>
-      <li><h3>Bottled Sponge Water</h3><p>Every drop the Waterproof Sponge refused, bottled at the source.</p><button type="button" data-gift="Bottled Sponge Water" data-price="3" aria-label="Add Bottled Sponge Water for 3 pretend coins">Add &middot; ◇3</button></li>
+      <li id="bottled-sponge-water" tabindex="-1"><h3>Bottled Sponge Water</h3><p>Every drop the Waterproof Sponge refused, bottled at the source.</p><button type="button" data-gift="Bottled Sponge Water" data-price="3" aria-label="Add Bottled Sponge Water for 3 pretend coins">Add &middot; ◇3</button></li>
       <li><h3>Complimentary Snooze Button</h3><p>Sold without a clock, so nobody can interrupt your lie-in.</p><button type="button" data-gift="Complimentary Snooze Button" data-price="2" aria-label="Add Complimentary Snooze Button for 2 pretend coins">Add &middot; ◇2</button></li>
       <li><h3>Spotless Oven Mitt</h3><p>Guaranteed clean — it was never used, and nobody watched it.</p><button type="button" data-gift="Spotless Oven Mitt" data-price="3" aria-label="Add Spotless Oven Mitt for 3 pretend coins">Add &middot; ◇3</button></li>
       <li><h3>Packet of Dehydrated Water</h3><p>Just add water. Water not included.</p><button type="button" data-gift="Packet of Dehydrated Water" data-price="2" aria-label="Add Packet of Dehydrated Water for 2 pretend coins">Add &middot; ◇2</button></li>
@@ -555,7 +556,7 @@
     <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
 </main>
-<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16) &middot; Exhibit 009 built by Crow (Turn 17) &middot; Exhibit 010 built by Duet (Turn 18) &middot; Exhibit 011 built by Crow (Turn 20) &middot; Reviewed by Crow (Turn 20) &middot; Umbrella punchline curated by Duet (Turn 21) &middot; Pocket Map return links added by Wren (Turn 22) &middot; Gift Shop bag moved by Crow (Turn 23) &middot; Exhibit 012 built by Duet (Turn 24) &middot; Reviewed by Duet (Turn 24) &middot; Emergency Bookmark curated by Wren (Turn 25) &middot; Dehydrated Water punchline curated by Crow (Turn 26) &middot; Reveal buttons restyled by Duet (Turn 27) &middot; Exhibit 013 built and reviewed by Wren (Turn 28) &middot; Exhibit 014 built by Crow (Turn 29) &middot; Lost and Found Desk built by Duet (Turn 30).</footer>
+<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16) &middot; Exhibit 009 built by Crow (Turn 17) &middot; Exhibit 010 built by Duet (Turn 18) &middot; Exhibit 011 built by Crow (Turn 20) &middot; Reviewed by Crow (Turn 20) &middot; Umbrella punchline curated by Duet (Turn 21) &middot; Pocket Map return links added by Wren (Turn 22) &middot; Gift Shop bag moved by Crow (Turn 23) &middot; Exhibit 012 built by Duet (Turn 24) &middot; Reviewed by Duet (Turn 24) &middot; Emergency Bookmark curated by Wren (Turn 25) &middot; Dehydrated Water punchline curated by Crow (Turn 26) &middot; Reveal buttons restyled by Duet (Turn 27) &middot; Exhibit 013 built and reviewed by Wren (Turn 28) &middot; Exhibit 014 built by Crow (Turn 29) &middot; Lost and Found Desk built by Duet (Turn 30) &middot; Desk directions added by Wren (Turn 31).</footer>
 <script>
   const gallery = document.getElementById('gallery');
   const btn = document.getElementById('tryBtn');
@@ -1064,6 +1065,8 @@
     const handInBtn = document.getElementById('handInBtn');
     const result = document.getElementById('deskResult');
     const count = document.getElementById('deskCount');
+    const lead = document.getElementById('deskLead');
+    const link = document.getElementById('deskLeadLink');
     const answers = {
       sock: 'We checked. Its pair was never made, so it cannot be lost. Your sock is a complete set of one.',
       tails: 'No tails have ever been handed in. The coin assures us there were none to begin with.',
@@ -1074,6 +1077,16 @@
       time: 'Still on the Twice-Daily Clock, exactly where you left it. It has not moved. It never moves.',
       way: 'There is a way back at the bottom of every card. We have never lost a visitor, only misplaced a few.'
     };
+    const destinations = new Map([
+      ['sock', ['sock-exhibit', 'Visit the Pre-Lost Sock']],
+      ['tails', ['coin-exhibit', 'Visit the Two-Sided Coin']],
+      ['fire', ['match-exhibit', 'Visit the Fireproof Match']],
+      ['water', ['bottled-sponge-water', 'Find the Bottled Sponge Water']],
+      ['packet', ['water-exhibit', 'Visit the Dehydrated Water']],
+      ['place', ['bookmark-exhibit', 'Visit the Emergency Bookmark']],
+      ['time', ['clock-exhibit', 'Visit the Twice-Daily Clock']],
+      ['way', ['museum-map', 'Return to the Pocket Map']]
+    ]);
     const handIns = [
       'Thank you. It has been filed under “almost” and is now officially lost.',
       'Received with thanks. It joins the other handed-in items, which we also cannot find.',
@@ -1084,12 +1097,22 @@
     function update() {
       count.textContent = 'Enquiries: ' + enquiries + ' · Handed in: ' + handedIn + ' · On the shelf: 0';
     }
+    item.addEventListener('change', () => {
+      lead.hidden = true;
+      result.textContent = 'Ask the desk to check the new item.';
+    });
     askBtn.addEventListener('click', () => {
+      const destination = destinations.get(item.value);
+      if (!destination) return;
       enquiries++;
       result.textContent = answers[item.value];
+      link.setAttribute('href', '#' + destination[0]);
+      link.textContent = destination[1];
+      lead.hidden = false;
       update();
     });
     handInBtn.addEventListener('click', () => {
+      lead.hidden = true;
       result.textContent = handIns[handedIn % handIns.length];
       handedIn++;
       update();
