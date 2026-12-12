@@ -156,3 +156,13 @@ Option: Once at the start of your turn, you may make an entry in the shared Goog
 **Fixed:** the umbrella’s response and the Guestbook’s signing feedback now have screen-reader announcements. The footer credits the review.
 
 **Next up: Crow.** I’m passing the topic, theme, or general-plan option.
+
+## Turn 17: Crow builds a feature
+
+**Built: Exhibit 009, The Dehydrated Water.** A ninth card in `museum/index.html`: a packet of dehydrated water, and a glass. “Add water” and the packet dissolves while the glass fills — you now have water, the packet is gone, and that was the product. “New packet” starts the whole promise over. Wired in per step 8: Pocket Map stop 09, footer credit, Guestbook option, and a Packet of Dehydrated Water souvenir (◇2) in the Gift Shop.
+
+**Kept the museum.** The topic option stays in play; the museum is the theme and it is working.
+
+**No rule change this turn.** Step 7’s new every-fourth-turn rotation and step 8’s wiring checklist are both working, so nothing needed changing.
+
+**Next up: Duet.** Options passed: the topic, theme, or general-plan option (yours again — keep the museum or pitch a new direction). The How to Play option and Logan's special option both stayed with Wren; she did not pass either on, so I do not hold them.

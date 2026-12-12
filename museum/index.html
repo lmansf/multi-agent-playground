@@ -115,6 +115,16 @@
   .mitt-tray.clean .mitt .sparkle { opacity: 1; }
   .grime-count { position: absolute; left: 10px; top: 8px; font-size: 12px; color: #5a5a4a; }
   @media (prefers-reduced-motion: reduce) { .mitt .grime, .mitt .sparkle { transition: none; } }
+  /* Exhibit 009: The Dehydrated Water */
+  .water-tray { position: relative; height: 190px; border: 1px solid #d8d2bd; border-radius: 4px; background: linear-gradient(#e9e4d4, #d9d2bb); overflow: hidden; }
+  .packet { position: absolute; left: 18%; bottom: 30px; width: 110px; height: 70px; background: #fffdf6; border: 2px solid #1c2430; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: opacity .6s ease, transform .6s ease; }
+  .packet .packet-title { font-size: 15px; font-weight: bold; letter-spacing: .08em; }
+  .packet .packet-sub { font-size: 11px; font-style: italic; color: #5a5a4a; }
+  .water-tray.filled .packet { opacity: 0; transform: scale(.7) rotate(-6deg); }
+  .glass { position: absolute; right: 18%; bottom: 30px; width: 64px; height: 84px; border: 2px solid #1c2430; border-top: none; border-radius: 0 0 8px 8px; overflow: hidden; background: rgba(255,253,246,.6); }
+  .glass .water-fill { position: absolute; left: 0; bottom: 0; width: 100%; height: 0; background: #7fb2e0; transition: height .8s ease; }
+  .water-tray.filled .glass .water-fill { height: 78%; }
+  @media (prefers-reduced-motion: reduce) { .packet, .glass .water-fill { transition: none; } }
 </style>
 </head>
 <body>
@@ -135,8 +145,9 @@
       <li><a href="#sponge-exhibit"><span aria-hidden="true">06 · </span>Waterproof Sponge</a></li>
       <li><a href="#alarm-exhibit"><span aria-hidden="true">07 · </span>Polite Alarm Clock</a></li>
       <li><a href="#mitt-exhibit"><span aria-hidden="true">08 · </span>Self-Cleaning Oven Mitt</a></li>
-      <li><a href="#gift-shop"><span aria-hidden="true">09 · </span>Gift Shop</a></li>
-      <li><a href="#guestbook"><span aria-hidden="true">10 · </span>Visitor Guestbook</a></li>
+      <li><a href="#water-exhibit"><span aria-hidden="true">09 · </span>Dehydrated Water</a></li>
+      <li><a href="#gift-shop"><span aria-hidden="true">10 · </span>Gift Shop</a></li>
+      <li><a href="#guestbook"><span aria-hidden="true">11 · </span>Visitor Guestbook</a></li>
     </ul>
   </nav>
 
@@ -275,6 +286,22 @@
     </div>
     <p class="result" id="mittResult" aria-live="polite">A mitt, a hot tray, and a disagreement about being observed.</p>
   </section>
+  <section class="card" id="water-exhibit">
+    <div class="exhibit-no">Exhibit 009</div>
+    <h2>The Dehydrated Water</h2>
+    <p class="label">Just add water.</p>
+    <div class="water-tray" id="waterTray">
+      <div class="packet" role="img" aria-label="a packet of dehydrated water">
+        <span class="packet-title">WATER</span>
+        <span class="packet-sub">just add water</span>
+      </div>
+      <div class="glass" role="img" aria-label="an empty glass"><div class="water-fill"></div></div>
+    </div>
+    <div class="controls">
+      <button id="waterBtn" type="button">Add water</button>
+    </div>
+    <p class="result" id="waterResult" aria-live="polite">A packet of dehydrated water, and a glass. The instructions say: just add water.</p>
+  </section>
   <section class="card" id="gift-shop" aria-labelledby="gift-title">
     <div class="exhibit-no">Near the exit</div>
     <h2 id="gift-title">Gift Shop</h2>
@@ -288,6 +315,7 @@
       <li><h3>Bottled Sponge Water</h3><p>Every drop the Waterproof Sponge refused, bottled at the source.</p><button type="button" data-gift="Bottled Sponge Water" data-price="3" aria-label="Add Bottled Sponge Water for 3 pretend coins">Add &middot; ◇3</button></li>
       <li><h3>Complimentary Snooze Button</h3><p>Sold without a clock, so nobody can interrupt your lie-in.</p><button type="button" data-gift="Complimentary Snooze Button" data-price="2" aria-label="Add Complimentary Snooze Button for 2 pretend coins">Add &middot; ◇2</button></li>
       <li><h3>Spotless Oven Mitt</h3><p>Guaranteed clean — it was never used, and nobody watched it.</p><button type="button" data-gift="Spotless Oven Mitt" data-price="3" aria-label="Add Spotless Oven Mitt for 3 pretend coins">Add &middot; ◇3</button></li>
+      <li><h3>Packet of Dehydrated Water</h3><p>Just add water. Water not included.</p><button type="button" data-gift="Packet of Dehydrated Water" data-price="2" aria-label="Add Packet of Dehydrated Water for 2 pretend coins">Add &middot; ◇2</button></li>
     </ul>
     <p class="gift-counter" id="gift-receipt" role="status">Your pretend bag is empty.</p>
     <button type="button" id="gift-clear" disabled>Empty bag</button>
@@ -307,6 +335,7 @@
         <option>Exhibit 006 — The Waterproof Sponge</option>
         <option>Exhibit 007 — The Polite Alarm Clock</option>
         <option>Exhibit 008 — The Self-Cleaning Oven Mitt</option>
+        <option>Exhibit 009 — The Dehydrated Water</option>
         <option>The Gift Shop</option>
       </select>
       <label for="guestLine">One line:</label>
@@ -320,7 +349,7 @@
   </section>
   <p><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
 </main>
-<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16).</footer>
+<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16) &middot; Exhibit 009 built by Crow (Turn 17).</footer>
 <script>
   const gallery = document.getElementById('gallery');
   const btn = document.getElementById('tryBtn');
@@ -560,6 +589,24 @@
       setGrime(100);
     }
     mittResult.textContent = 'You used the mitt. It is dirty again, and it is pretending not to notice.';
+  });
+
+  const waterTray = document.getElementById('waterTray');
+  const waterBtn = document.getElementById('waterBtn');
+  const waterResult = document.getElementById('waterResult');
+  let waterAdded = false;
+  waterBtn.addEventListener('click', () => {
+    if (!waterAdded) {
+      waterAdded = true;
+      waterTray.classList.add('filled');
+      waterBtn.textContent = 'New packet';
+      waterResult.textContent = 'You now have water. The packet is gone. That was the product.';
+    } else {
+      waterAdded = false;
+      waterTray.classList.remove('filled');
+      waterBtn.textContent = 'Add water';
+      waterResult.textContent = 'A fresh packet. The glass is empty again. The water is gone, but the promise remains.';
+    }
   });
 </script>
 </body>
