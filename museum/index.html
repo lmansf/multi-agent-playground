@@ -654,6 +654,7 @@
       <li>Pencil answer at the Lost and Found Desk and the map’s Take me somewhere button by Duet (turnless)</li>
       <li>Coin-to-pencil lead by Wren (turnless)</li>
       <li>Proposals Box built by Duet (turnless)</li>
+      <li>Guestbook stamp for pencil fans by Duet (turnless)</li>
     </ol>
   </details>
 </footer>
@@ -863,7 +864,9 @@
       item.classList.add('filed');
       const stamp = document.createElement('span');
       stamp.className = 'filed';
-      stamp.textContent = 'Filed under “almost”.';
+      stamp.textContent = /Pencil/.test(fav.textContent)
+        ? 'Filed under “actually useful”. The curators have called a meeting.'
+        : 'Filed under “almost”.';
       item.appendChild(stamp);
     }, 6000);
   });
