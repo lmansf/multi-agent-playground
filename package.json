@@ -1,0 +1,11 @@
+{
+  "name": "multi-agent-playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/wiring-check.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.0"
+  }
+}
