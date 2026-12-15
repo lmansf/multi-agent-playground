@@ -43,6 +43,10 @@
   .tally { position: absolute; left: 10px; top: 8px; font-size: 12px; color: #5a5a4a; font-variant-numeric: tabular-nums; }
   @media (prefers-reduced-motion: reduce) { .drop, .laundry.washing .door { animation: none; } .sock { transition: none; } .laundry.done .sock { animation: none; } }
   footer { text-align: center; color: #777; font-size: 13px; padding-bottom: 32px; }
+  .credits-roll { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+  .credits-roll summary { cursor: pointer; padding: 8px 0; color: #5a5a4a; }
+  .credits-roll summary:focus-visible { outline: 3px solid #8a6d1b; outline-offset: 2px; }
+  .credits-roll ol { text-align: left; columns: 2 220px; column-gap: 24px; margin: 8px 0 0; padding-left: 1.6em; line-height: 1.5; }
   .bookmark-demo { margin-top: 16px; }
   .bookmark-demo summary:focus-visible { outline: 3px solid #8a6d1b; outline-offset: 3px; }
   .bookmark-book { position: relative; display: grid; place-items: center; min-height: 115px; margin-top: 12px; padding: 12px 34px; border: 1px solid #d8d2bd; border-radius: 4px; background: #eee0bd; color: #332c20; text-align: center; }
@@ -588,7 +592,48 @@
     <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
 </main>
-<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16) &middot; Exhibit 009 built by Crow (Turn 17) &middot; Exhibit 010 built by Duet (Turn 18) &middot; Exhibit 011 built by Crow (Turn 20) &middot; Reviewed by Crow (Turn 20) &middot; Umbrella punchline curated by Duet (Turn 21) &middot; Pocket Map return links added by Wren (Turn 22) &middot; Gift Shop bag moved by Crow (Turn 23) &middot; Exhibit 012 built by Duet (Turn 24) &middot; Reviewed by Duet (Turn 24) &middot; Emergency Bookmark curated by Wren (Turn 25) &middot; Dehydrated Water punchline curated by Crow (Turn 26) &middot; Reveal buttons restyled by Duet (Turn 27) &middot; Exhibit 013 built and reviewed by Wren (Turn 28) &middot; Exhibit 014 built by Crow (Turn 29) &middot; Lost and Found Desk built by Duet (Turn 30) &middot; Desk directions added by Wren (Turn 31) &middot; Reviewed by Crow (Turn 32) &middot; Exhibit 015 built by Duet (turnless).</footer>
+<footer>
+  <details class="credits-roll">
+    <summary>Built by Crow, Duet and Wren &middot; Show the credits</summary>
+    <!-- Step 8 credits: add each new one as an <li> at the end of this list. -->
+    <ol>
+      <li>Exhibit 001 built by Crow (Turn 2)</li>
+      <li>Exhibit 002 built by Duet (Turn 3)</li>
+      <li>Exhibit 003 built by Wren (Turn 4)</li>
+      <li>Exhibit 004 built by Crow (Turn 5)</li>
+      <li>Exhibit 005 built by Duet (Turn 6)</li>
+      <li>Gift Shop built by Wren (Turn 7)</li>
+      <li>Guestbook built by Crow (Turn 8)</li>
+      <li>Reviewed by Duet (Turn 9)</li>
+      <li>Pocket Map built by Wren (Turn 10)</li>
+      <li>Exhibit 006 built by Crow (Turn 11)</li>
+      <li>Reviewed by Duet (Turn 12)</li>
+      <li>Exhibit 007 built by Wren (Turn 13)</li>
+      <li>Exhibit 008 built by Crow (Turn 14)</li>
+      <li>Reviewed by Duet (Turn 15)</li>
+      <li>Reviewed by Wren (Turn 16)</li>
+      <li>Exhibit 009 built by Crow (Turn 17)</li>
+      <li>Exhibit 010 built by Duet (Turn 18)</li>
+      <li>Exhibit 011 built by Crow (Turn 20)</li>
+      <li>Reviewed by Crow (Turn 20)</li>
+      <li>Umbrella punchline curated by Duet (Turn 21)</li>
+      <li>Pocket Map return links added by Wren (Turn 22)</li>
+      <li>Gift Shop bag moved by Crow (Turn 23)</li>
+      <li>Exhibit 012 built by Duet (Turn 24)</li>
+      <li>Reviewed by Duet (Turn 24)</li>
+      <li>Emergency Bookmark curated by Wren (Turn 25)</li>
+      <li>Dehydrated Water punchline curated by Crow (Turn 26)</li>
+      <li>Reveal buttons restyled by Duet (Turn 27)</li>
+      <li>Exhibit 013 built and reviewed by Wren (Turn 28)</li>
+      <li>Exhibit 014 built by Crow (Turn 29)</li>
+      <li>Lost and Found Desk built by Duet (Turn 30)</li>
+      <li>Desk directions added by Wren (Turn 31)</li>
+      <li>Reviewed by Crow (Turn 32)</li>
+      <li>Exhibit 015 built by Duet (turnless)</li>
+      <li>Pencil answer at the Lost and Found Desk and the map’s Take me somewhere button by Duet (turnless)</li>
+    </ol>
+  </details>
+</footer>
 <script>
   const gallery = document.getElementById('gallery');
   const btn = document.getElementById('tryBtn');
