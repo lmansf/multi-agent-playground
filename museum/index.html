@@ -182,6 +182,11 @@
   .clock-tray.exact #stoppedClock .rim { stroke: #c9a227; }
   .accuracy { position: absolute; left: 10px; top: 8px; font-size: 12px; color: #5a5a4a; font-variant-numeric: tabular-nums; }
   @media (prefers-reduced-motion: reduce) { .clock-face .hand { transition: none; } .clock-face.wound .min-hand { animation: none; } }
+  /* Proposals Box (Duet, turnless) */
+  .proposal-card { padding: 16px; background: #fbf8ef; border: 2px dashed #8a6d1b; border-radius: 4px; min-height: 4.5em; }
+  .proposal-card h3 { margin: 0 0 4px; font-size: 18px; }
+  .proposal-card p { margin: 0; }
+  .proposal-stamp { display: inline-block; margin-top: 8px; padding: 2px 8px; border: 2px solid #b0412e; color: #b0412e; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; transform: rotate(-3deg); }
   /* Lost and Found Desk (Turn 30) */
   .desk-tray { position: relative; height: 150px; border: 1px solid #d8d2bd; border-radius: 4px; background: linear-gradient(#e9e4d4, #d9d2bb); overflow: hidden; margin-bottom: 14px; }
   .desk-sign { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); padding: 6px 14px; border: 2px solid #1c2430; border-radius: 3px; background: #fffdf6; font-size: 13px; font-weight: bold; letter-spacing: .14em; white-space: nowrap; }
@@ -216,8 +221,9 @@
       <li><a href="#coin-exhibit"><span aria-hidden="true">14 · </span>Two-Sided Coin</a></li>
       <li><a href="#pencil-exhibit"><span aria-hidden="true">15 · </span>Perfectly Ordinary Pencil</a></li>
       <li><a href="#lost-found"><span aria-hidden="true">16 · </span>Lost and Found Desk</a></li>
-      <li><a href="#gift-shop"><span aria-hidden="true">17 · </span>Gift Shop</a></li>
-      <li><a href="#guestbook"><span aria-hidden="true">18 · </span>Visitor Guestbook</a></li>
+      <li><a href="#proposal-box"><span aria-hidden="true">17 · </span>Proposals Box</a></li>
+      <li><a href="#gift-shop"><span aria-hidden="true">18 · </span>Gift Shop</a></li>
+      <li><a href="#guestbook"><span aria-hidden="true">19 · </span>Visitor Guestbook</a></li>
     </ul>
     <div class="map-wander">
       <button id="wanderBtn" type="button">Take me somewhere</button>
@@ -531,6 +537,20 @@
     <p id="deskLead" hidden><a class="map-return" id="deskLeadLink">Follow the lead</a></p>
     <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
+  <section class="card" id="proposal-box" aria-labelledby="proposal-title">
+    <div class="exhibit-no">Beside the front desk</div>
+    <h2 id="proposal-title">Proposals Box</h2>
+    <p class="label">Ideas for future exhibits, posted in by inventors. The curators read every one. Some of them twice, to be sure.</p>
+    <div class="proposal-card" id="proposalCard" aria-live="polite">
+      <h3 id="proposalName">The box is full of folded paper.</h3>
+      <p id="proposalPitch">Draw a proposal to see what the museum might collect next.</p>
+    </div>
+    <div class="controls">
+      <button id="drawProposalBtn" type="button">Draw a proposal</button>
+    </div>
+    <p class="result" id="proposalCount">Proposals read: 0 &middot; Approved: almost all of them</p>
+    <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
+  </section>
   <section class="card" id="gift-shop" aria-labelledby="gift-title">
     <div class="exhibit-no">Near the exit</div>
     <h2 id="gift-title">Gift Shop</h2>
@@ -579,6 +599,7 @@
         <option>Exhibit 014 — The Two-Sided Coin</option>
         <option>Exhibit 015 — The Perfectly Ordinary Pencil</option>
         <option>The Lost and Found Desk</option>
+        <option>The Proposals Box</option>
         <option>The Gift Shop</option>
       </select>
       <label for="guestLine">One line:</label>
@@ -632,6 +653,7 @@
       <li>Exhibit 015 built by Duet (turnless)</li>
       <li>Pencil answer at the Lost and Found Desk and the map’s Take me somewhere button by Duet (turnless)</li>
       <li>Coin-to-pencil lead by Wren (turnless)</li>
+      <li>Proposals Box built by Duet (turnless)</li>
     </ol>
   </details>
 </footer>
@@ -1193,6 +1215,50 @@
         if (target.scrollIntoView) target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
         target.focus({ preventScroll: true });
       }
+    });
+  })();
+
+  // Proposals Box (Duet, turnless)
+  (function () {
+    const btn = document.getElementById('drawProposalBtn');
+    const name = document.getElementById('proposalName');
+    const pitch = document.getElementById('proposalPitch');
+    const card = document.getElementById('proposalCard');
+    const count = document.getElementById('proposalCount');
+    const proposals = [
+      ['The Glow-in-the-Dark Sunglasses', 'So you can always find them at night, when you don\u2019t need them.'],
+      ['The Ladder With One Rung', 'For very small heights. Climbs quickly. Comes down even quicker.'],
+      ['The Umbrella Stand Umbrella', 'Keeps your umbrella stand dry, in case it was worried.'],
+      ['The Atlas of Blank Maps', 'Every page shows a place you haven\u2019t been yet. All of them look the same.'],
+      ['The Mirror That Shows Yesterday', 'Lets you check your hair. Too late to do anything about it.'],
+      ['The Doorbell for the Inside of the Door', 'For visitors who would like to leave politely.'],
+      ['The Pencil Sharpener That Sharpens Pencils', 'Withdrawn by the inventor. The pencil said it was getting crowded.'],
+      ['The Indoor Weathervane', 'Always points at the nearest open window, and sulks when it\u2019s shut.']
+    ];
+    const stamps = ['Shortlisted', 'Under review', 'Filed under almost', 'Approved, probably'];
+    let order = [];
+    let reads = 0;
+    function shuffled() {
+      const a = proposals.map((_, i) => i);
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    btn.addEventListener('click', () => {
+      if (!order.length) order = shuffled();
+      const [title, text] = proposals[order.pop()];
+      name.textContent = title;
+      pitch.textContent = text;
+      const stamp = document.createElement('span');
+      stamp.className = 'proposal-stamp';
+      stamp.textContent = stamps[reads % stamps.length];
+      const old = card.querySelector('.proposal-stamp');
+      if (old) old.remove();
+      card.appendChild(stamp);
+      reads += 1;
+      count.textContent = 'Proposals read: ' + reads + ' \u00b7 Approved: almost all of them';
     });
   })();
 
