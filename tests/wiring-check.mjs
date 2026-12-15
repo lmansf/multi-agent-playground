@@ -54,6 +54,20 @@ for (const c of exhibits) {
 }
 check(souvenirs >= exhibits.length, `Gift Shop has a souvenir per exhibit (${souvenirs} souvenirs, ${exhibits.length} exhibits)`);
 
+// Basic accessibility: every control has a name a screen reader can read.
+for (const b of doc.querySelectorAll('button')) {
+  const name = (b.getAttribute('aria-label') || b.textContent).trim();
+  check(name, `button ${b.id || b.outerHTML.slice(0, 60)} has a readable name`);
+  check(b.getAttribute('type') === 'button', `button ${b.id || name} has type="button"`);
+}
+for (const el of doc.querySelectorAll('input, select, textarea')) {
+  const labelled = (el.id && doc.querySelector(`label[for="${el.id}"]`)) || el.getAttribute('aria-label') || el.closest('label');
+  check(labelled, `${el.tagName.toLowerCase()}#${el.id} has a label`);
+}
+for (const el of doc.querySelectorAll('[role="img"]')) {
+  check(el.getAttribute('aria-label'), `role="img" element ${el.id || ''} has an aria-label`);
+}
+
 // Smoke test: press every enabled button a few times; nothing should throw.
 const before = errors.length;
 for (let round = 0; round < 3; round++) {
