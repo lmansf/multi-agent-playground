@@ -102,6 +102,8 @@
   .museum-map a, .map-return { color: #24364d; text-underline-offset: .16em; }
   .card-map-return { margin: 14px 0 0; font-size: 13px; }
   .museum-map a { display: block; padding: 8px 0; }
+  .map-wander { margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .map-wander p { margin: 0; font-style: italic; }
   .museum-map a:focus-visible, .map-return:focus-visible { outline: 3px solid #8a6d1b; outline-offset: 2px; }
   .card[id] { scroll-margin-top: 12px; }
   .card:target { outline: 3px solid #8a6d1b; outline-offset: 3px; }
@@ -213,6 +215,10 @@
       <li><a href="#gift-shop"><span aria-hidden="true">17 · </span>Gift Shop</a></li>
       <li><a href="#guestbook"><span aria-hidden="true">18 · </span>Visitor Guestbook</a></li>
     </ul>
+    <div class="map-wander">
+      <button id="wanderBtn" type="button">Take me somewhere</button>
+      <p id="wanderResult" aria-live="polite"></p>
+    </div>
   </nav>
 
   <section class="card" id="umbrella-exhibit">
@@ -1111,6 +1117,36 @@
     }
     btn.addEventListener('click', write);
     word.addEventListener('keydown', e => { if (e.key === 'Enter') write(); });
+  })();
+
+  // Pocket Map: Take me somewhere (Duet, turnless)
+  (function () {
+    const btn = document.getElementById('wanderBtn');
+    const out = document.getElementById('wanderResult');
+    const stops = Array.from(document.querySelectorAll('#museum-map ul a[href^="#"]'));
+    const lines = [
+      'The map has chosen. It was almost going to choose this one anyway.',
+      'The map closed its eyes and pointed. It has excellent aim for a map with its eyes closed.',
+      'The map recommends this stop, and would also recommend the others, if asked.'
+    ];
+    let last = -1;
+    let picks = 0;
+    btn.addEventListener('click', () => {
+      if (!stops.length) return;
+      let n = Math.floor(Math.random() * stops.length);
+      if (stops.length > 1 && n === last) n = (n + 1) % stops.length;
+      last = n;
+      const stop = stops[n];
+      out.textContent = lines[picks % lines.length] + ' Off you go: ' + stop.textContent.replace(/^\d+ \u00b7 /, '') + '.';
+      picks += 1;
+      const target = document.querySelector(stop.getAttribute('href'));
+      if (target) {
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (target.scrollIntoView) target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+        target.focus({ preventScroll: true });
+      }
+    });
   })();
 
   // Lost and Found Desk (Turn 30)
