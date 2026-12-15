@@ -509,6 +509,7 @@
         <option value="place">My place in a book</option>
         <option value="time">Ten past ten</option>
         <option value="way">My way back to the Pocket Map</option>
+        <option value="pencil">A pencil, the ordinary kind</option>
       </select>
     </div>
     <div class="controls">
@@ -1129,7 +1130,8 @@
       packet: 'It dissolved. Technically, you are holding it, in liquid form.',
       place: 'Found it: THE END. To continue reading, start over.',
       time: 'Still on the Twice-Daily Clock, exactly where you left it. It has not moved. It never moves.',
-      way: 'There is a way back at the bottom of every card. We have never lost a visitor, only misplaced a few.'
+      way: 'There is a way back at the bottom of every card. We have never lost a visitor, only misplaced a few.',
+      pencil: 'We have exactly one pencil, and it is on display. It works. The desk would rather not talk about it.'
     };
     const destinations = new Map([
       ['sock', ['sock-exhibit', 'Visit the Pre-Lost Sock']],
@@ -1139,7 +1141,8 @@
       ['packet', ['water-exhibit', 'Visit the Dehydrated Water']],
       ['place', ['bookmark-exhibit', 'Visit the Emergency Bookmark']],
       ['time', ['clock-exhibit', 'Visit the Twice-Daily Clock']],
-      ['way', ['museum-map', 'Return to the Pocket Map']]
+      ['way', ['museum-map', 'Return to the Pocket Map']],
+      ['pencil', ['pencil-exhibit', 'Visit the Perfectly Ordinary Pencil']]
     ]);
     const handIns = [
       'Thank you. It has been filed under “almost” and is now officially lost.',
