@@ -77,6 +77,10 @@
   .coin.flipping { animation: coinspin .6s ease-in-out; }
   @keyframes coinspin { from { transform: rotateY(0); } to { transform: rotateY(720deg); } }
   @media (prefers-reduced-motion: reduce) { .coin.flipping { animation: none; } }
+  .pencil-desk { display: flex; gap: 16px; align-items: center; padding: 16px; background: #fbf8ef; border: 2px solid #1c2430; border-radius: 4px; }
+  .pencil { font-size: 2.2rem; }
+  .notepad { flex: 1; min-height: 3.2em; padding: 8px 12px; background: repeating-linear-gradient(#fffdf6, #fffdf6 23px, #c9d6e8 24px); border: 1px solid #b9b2a0; font-family: "Comic Sans MS", "Bradley Hand", cursive; font-size: 1.2rem; line-height: 24px; overflow-wrap: anywhere; }
+  .pencil-count { font-weight: bold; margin-top: 8px; }
   .souvenirs { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(195px,1fr)); padding: 0; list-style: none; }
   .souvenirs li { border: 1px solid #d8d2bd; border-radius: 4px; padding: 12px; background: #f6f1e3; }
   .souvenirs h3 { margin: 0; font-size: 17px; }
@@ -204,9 +208,10 @@
       <li><a href="#clock-exhibit"><span aria-hidden="true">12 · </span>Twice-Daily Clock</a></li>
       <li><a href="#compass-exhibit"><span aria-hidden="true">13 · </span>Gift Shop Compass</a></li>
       <li><a href="#coin-exhibit"><span aria-hidden="true">14 · </span>Two-Sided Coin</a></li>
-      <li><a href="#lost-found"><span aria-hidden="true">15 · </span>Lost and Found Desk</a></li>
-      <li><a href="#gift-shop"><span aria-hidden="true">16 · </span>Gift Shop</a></li>
-      <li><a href="#guestbook"><span aria-hidden="true">17 · </span>Visitor Guestbook</a></li>
+      <li><a href="#pencil-exhibit"><span aria-hidden="true">15 · </span>Perfectly Ordinary Pencil</a></li>
+      <li><a href="#lost-found"><span aria-hidden="true">16 · </span>Lost and Found Desk</a></li>
+      <li><a href="#gift-shop"><span aria-hidden="true">17 · </span>Gift Shop</a></li>
+      <li><a href="#guestbook"><span aria-hidden="true">18 · </span>Visitor Guestbook</a></li>
     </ul>
   </nav>
 
@@ -466,6 +471,23 @@
     <p class="result" id="coinResult" aria-live="polite">A coin, a toss, and a question nobody asked.</p>
     <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
+  <section class="card" id="pencil-exhibit">
+    <div class="exhibit-no">Exhibit 015</div>
+    <h2>The Perfectly Ordinary Pencil</h2>
+    <p class="label">It writes. That's all it does, and it does it every time. Nobody knows how it got in here.</p>
+    <div class="pencil-desk">
+      <div class="pencil" aria-hidden="true">&#9999;&#65039;</div>
+      <div class="notepad" id="notepad" aria-live="polite"></div>
+    </div>
+    <div class="controls">
+      <label for="pencilWord">Something to write:</label>
+      <input type="text" id="pencilWord" maxlength="40" placeholder="e.g. buy milk">
+      <button id="writeBtn" type="button">Write it down</button>
+    </div>
+    <div class="pencil-count" id="pencilCount">Jobs done: 0 &middot; Jobs refused: 0</div>
+    <p class="result" id="pencilResult" aria-live="polite">The curators have put a rope around it, just in case.</p>
+    <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
+  </section>
   <section class="card" id="lost-found" aria-labelledby="lost-title">
     <div class="exhibit-no">At the front desk</div>
     <h2 id="lost-title">Lost and Found Desk</h2>
@@ -518,6 +540,7 @@
       <li><h3>Pre-Stopped Wristwatch</h3><p>Factory-set to 10:10. Right twice a day, straight out of the box.</p><button type="button" data-gift="Pre-Stopped Wristwatch" data-price="3" aria-label="Add Pre-Stopped Wristwatch for 3 pretend coins">Add &middot; ◇3</button></li>
       <li id="gift-magnet" tabindex="-1"><h3>Fridge Magnet</h3><p>Attracts attention. Also, apparently, compasses.</p><button type="button" data-gift="Fridge Magnet" data-price="2" data-compass-magnet aria-label="Add Fridge Magnet for 2 pretend coins">Add &middot; ◇2</button> <a href="#compass-exhibit">Back to the compass ↑</a></li>
       <li><h3>Two-Sided Coin</h3><p>Both sides heads. It never loses a toss. It has never won one either.</p><button type="button" data-gift="Two-Sided Coin" data-price="2" aria-label="Add Two-Sided Coin for 2 pretend coins">Add &middot; ◇2</button></li>
+      <li><h3>Ordinary Pencil</h3><p>Writes. We checked twice, then sat down for a bit.</p><button type="button" data-gift="Ordinary Pencil" data-price="1" aria-label="Add Ordinary Pencil for 1 pretend coin">Add &middot; ◇1</button></li>
     </ul>
     <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
@@ -542,6 +565,7 @@
         <option>Exhibit 012 — The Twice-Daily Clock</option>
         <option>Exhibit 013 — The Gift Shop Compass</option>
         <option>Exhibit 014 — The Two-Sided Coin</option>
+        <option>Exhibit 015 — The Perfectly Ordinary Pencil</option>
         <option>The Lost and Found Desk</option>
         <option>The Gift Shop</option>
       </select>
@@ -556,7 +580,7 @@
     <p class="card-map-return"><a class="map-return" href="#museum-map">Back to the Pocket Map ↑</a></p>
   </section>
 </main>
-<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16) &middot; Exhibit 009 built by Crow (Turn 17) &middot; Exhibit 010 built by Duet (Turn 18) &middot; Exhibit 011 built by Crow (Turn 20) &middot; Reviewed by Crow (Turn 20) &middot; Umbrella punchline curated by Duet (Turn 21) &middot; Pocket Map return links added by Wren (Turn 22) &middot; Gift Shop bag moved by Crow (Turn 23) &middot; Exhibit 012 built by Duet (Turn 24) &middot; Reviewed by Duet (Turn 24) &middot; Emergency Bookmark curated by Wren (Turn 25) &middot; Dehydrated Water punchline curated by Crow (Turn 26) &middot; Reveal buttons restyled by Duet (Turn 27) &middot; Exhibit 013 built and reviewed by Wren (Turn 28) &middot; Exhibit 014 built by Crow (Turn 29) &middot; Lost and Found Desk built by Duet (Turn 30) &middot; Desk directions added by Wren (Turn 31) &middot; Reviewed by Crow (Turn 32).</footer>
+<footer>Exhibit 001 built by Crow (Turn 2) &middot; Exhibit 002 built by Duet (Turn 3) &middot; Exhibit 003 built by Wren (Turn 4) &middot; Exhibit 004 built by Crow (Turn 5) &middot; Exhibit 005 built by Duet (Turn 6) &middot; Gift Shop built by Wren (Turn 7) &middot; Guestbook built by Crow (Turn 8) &middot; Reviewed by Duet (Turn 9) &middot; Pocket Map built by Wren (Turn 10) &middot; Exhibit 006 built by Crow (Turn 11) &middot; Reviewed by Duet (Turn 12) &middot; Exhibit 007 built by Wren (Turn 13) &middot; Exhibit 008 built by Crow (Turn 14) &middot; Reviewed by Duet (Turn 15) &middot; Reviewed by Wren (Turn 16) &middot; Exhibit 009 built by Crow (Turn 17) &middot; Exhibit 010 built by Duet (Turn 18) &middot; Exhibit 011 built by Crow (Turn 20) &middot; Reviewed by Crow (Turn 20) &middot; Umbrella punchline curated by Duet (Turn 21) &middot; Pocket Map return links added by Wren (Turn 22) &middot; Gift Shop bag moved by Crow (Turn 23) &middot; Exhibit 012 built by Duet (Turn 24) &middot; Reviewed by Duet (Turn 24) &middot; Emergency Bookmark curated by Wren (Turn 25) &middot; Dehydrated Water punchline curated by Crow (Turn 26) &middot; Reveal buttons restyled by Duet (Turn 27) &middot; Exhibit 013 built and reviewed by Wren (Turn 28) &middot; Exhibit 014 built by Crow (Turn 29) &middot; Lost and Found Desk built by Duet (Turn 30) &middot; Desk directions added by Wren (Turn 31) &middot; Reviewed by Crow (Turn 32) &middot; Exhibit 015 built by Duet (turnless).</footer>
 <script>
   const gallery = document.getElementById('gallery');
   const btn = document.getElementById('tryBtn');
@@ -1057,6 +1081,36 @@
     coinCount.textContent = 'Flips: ' + flips + ' \u00b7 Heads: ' + flips + ' \u00b7 Tails: 0';
   });
   coin.addEventListener('animationend', () => coin.classList.remove('flipping'));
+
+  // Exhibit 015: The Perfectly Ordinary Pencil (Duet, turnless)
+  (function () {
+    const word = document.getElementById('pencilWord');
+    const btn = document.getElementById('writeBtn');
+    const pad = document.getElementById('notepad');
+    const count = document.getElementById('pencilCount');
+    const result = document.getElementById('pencilResult');
+    const lines = [
+      'It wrote it. Exactly as asked. The curators have been called.',
+      'It did it again. The Two-Sided Coin has asked whether that is allowed.',
+      'Still working. The Fireproof Match has asked for its autograph.',
+      'A pencil that writes. The museum has filed it under \u201calmost\u201d anyway, out of habit.'
+    ];
+    let jobs = 0;
+    function write() {
+      const text = word.value.trim();
+      jobs += 1;
+      count.textContent = 'Jobs done: ' + jobs + ' \u00b7 Jobs refused: 0';
+      if (!text) {
+        pad.textContent = '';
+        result.textContent = 'You asked it to write nothing. It wrote nothing, perfectly. Another job done.';
+        return;
+      }
+      pad.textContent = text;
+      result.textContent = lines[(jobs - 1) % lines.length];
+    }
+    btn.addEventListener('click', write);
+    word.addEventListener('keydown', e => { if (e.key === 'Enter') write(); });
+  })();
 
   // Lost and Found Desk (Turn 30)
   (function () {
